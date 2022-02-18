@@ -133,45 +133,43 @@ if (isset($_GET['aksi'])=='hapus') {
                         <TH>FOTO</TH>
                       </tr>
                     </thead>
-                    <tbody>
-                      <?php
-                      $no=1; 
-                      $mhs=mysqli_query($koneksi,"SELECT * FROM prodi_has_mhs
-                        INNER JOIN mahasiswa ON prodi_has_mhs.nim_npm=mahasiswa.nim_npm
-                        LEFT JOIN tbl_jk ON mahasiswa.id_jk=tbl_jk.id_jk
-                        LEFT JOIN tbl_agama ON mahasiswa.id_agama=tbl_agama.id_agama WHERE prodi_has_mhs.kode_prodi='$kode_prodi'");
-                      while ($t_mhs=mysqli_fetch_array($mhs)) {
-                        $foto_mhs=$t_mhs['foto_mhs'];
-                        ?>
-                        <tr>
-                          <td>
-                            <a href="jurusan_has_mhs?id=<?= $t_mhs['id']; ?>&aksi=hapus" onclick="return confirm('Hapus data ini ?')">
-                              <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="4" y1="7" x2="20" y2="7" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
-                            </a>
-                          </td>
-                          <td><?= $no++; ?>.</td>
-                          <td><?= $t_mhs['nim_npm']; ?></td>
-                          <td><?= $t_mhs['nama_mhs']; ?></td>
-                          <td><?= $t_mhs['thn_masuk']; ?></td>
-                          <td><?= $t_mhs['status_mhs']; ?></td>
-                          <td><?= $t_mhs['jenis_kelamin']; ?></td>
-                          <td><?= $t_mhs['agama']; ?></td>
-                          <td><?= $t_mhs['alamat_mhs']; ?></td>
-                          <td><?= $t_mhs['tempat_lhr']; ?>, <?= tgl_indo($t_mhs['tgl_lhr_mhs']); ?></td>
-                          <td><?= $t_mhs['email']; ?></td>
-                          <td>
-                            <?php 
-                            if ($foto_mhs=='') {
-                              ?>
-                              <img style="width: 70pt;" src="foto_mhs/avatar-blank.png">
-                            <?php }else{ ?>
-                              <img style="width: 70pt;" src="foto_mhs/<?= $t_mhs['foto_mhs']; ?>">
-                            <?php } ?>
-                          </td>
+                    <?php
+                    $no=1; 
+                    $mhs=mysqli_query($koneksi,"SELECT * FROM prodi_has_mhs
+                      INNER JOIN mahasiswa ON prodi_has_mhs.nim_npm=mahasiswa.nim_npm
+                      LEFT JOIN tbl_jk ON mahasiswa.id_jk=tbl_jk.id_jk
+                      LEFT JOIN tbl_agama ON mahasiswa.id_agama=tbl_agama.id_agama WHERE prodi_has_mhs.kode_prodi='$kode_prodi'");
+                    while ($t_mhs=mysqli_fetch_array($mhs)) {
+                      $foto_mhs=$t_mhs['foto_mhs'];
+                      ?>
+                      <tr>
+                        <td>
+                          <a href="jurusan_has_mhs?id=<?= $t_mhs['id']; ?>&aksi=hapus" onclick="return confirm('Hapus data ini ?')">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="4" y1="7" x2="20" y2="7" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
+                          </a>
+                        </td>
+                        <td><?= $no++; ?>.</td>
+                        <td><?= $t_mhs['nim_npm']; ?></td>
+                        <td><?= $t_mhs['nama_mhs']; ?></td>
+                        <td><?= $t_mhs['thn_masuk']; ?></td>
+                        <td><?= $t_mhs['status_mhs']; ?></td>
+                        <td><?= $t_mhs['jenis_kelamin']; ?></td>
+                        <td><?= $t_mhs['agama']; ?></td>
+                        <td><?= $t_mhs['alamat_mhs']; ?></td>
+                        <td><?= $t_mhs['tempat_lhr']; ?>, <?= tgl_indo($t_mhs['tgl_lhr_mhs']); ?></td>
+                        <td><?= $t_mhs['email']; ?></td>
+                        <td>
+                          <?php 
+                          if ($foto_mhs=='') {
+                            ?>
+                            <img style="width: 70pt;" src="foto_mhs/avatar-blank.png">
+                          <?php }else{ ?>
+                            <img style="width: 70pt;" src="foto_mhs/<?= $t_mhs['foto_mhs']; ?>">
+                          <?php } ?>
+                        </td>
 
-                        </tr>
-                      <?php } ?>
-                    </tbody>
+                      </tr>
+                    <?php } ?>
                   </table>
                   <!-- ------------ -->
                 </div>

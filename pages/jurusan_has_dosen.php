@@ -130,40 +130,38 @@ if (isset($_GET['aksi'])=='hapus') {
                         <TH>FOTO</TH>
                       </tr>
                     </thead>
-                    <tbody>
-                      <?php
-                      $no=1; 
-                      $dosen=mysqli_query($koneksi,"SELECT * FROM prodi_has_dosen
-                        INNER JOIN dosen ON prodi_has_dosen.nip=dosen.nip
-                        LEFT JOIN tbl_jk ON dosen.id_jk=tbl_jk.id_jk
-                        LEFT JOIN tbl_agama ON dosen.id_agama=tbl_agama.id_agama WHERE prodi_has_dosen.kode_prodi='$kode_prodi'");
-                      while ($t_dosen=mysqli_fetch_array($dosen)) {
-                        $foto_dosen=$t_dosen['foto_dosen'];
-                        ?>
-                        <tr>
-                          <td>
-                            <a href="jurusan_has_dosen?id=<?= $t_dosen['id']; ?>&aksi=hapus" onclick="return confirm('Hapus data ini ?')">
-                              <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="4" y1="7" x2="20" y2="7" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
-                            </a>
-                          </td>
-                          <td><?= $no++; ?>.</td>
-                          <td><?= $t_dosen['nip']; ?></td>
-                          <td><?= $t_dosen['nama_dosen']; ?></td>
-                          <td><?= $t_dosen['jenis_kelamin']; ?></td>
-                          <td><?= $t_dosen['agama']; ?></td>
-                          <td><?= $t_dosen['alamat']; ?></td>
-                          <td><?= $t_dosen['tmp_lhr_dosen']; ?>, <?= tgl_indo($t_dosen['tgl_lhr_dosen']); ?></td>
-                          <td><?php 
-                          if ($foto_dosen=='') {
-                            ?>
-                            <img style="width: 60pt;" src="foto_dosen/avatar-blank.png">
-                          <?php }else{ ?>
-                            <img style="width: 60pt;" src="foto_dosen/<?= $t_dosen['foto_dosen']; ?>">
-                            <?php } ?></td>
+                    <?php
+                    $no=1; 
+                    $dosen=mysqli_query($koneksi,"SELECT * FROM prodi_has_dosen
+                      INNER JOIN dosen ON prodi_has_dosen.nip=dosen.nip
+                      LEFT JOIN tbl_jk ON dosen.id_jk=tbl_jk.id_jk
+                      LEFT JOIN tbl_agama ON dosen.id_agama=tbl_agama.id_agama WHERE prodi_has_dosen.kode_prodi='$kode_prodi'");
+                    while ($t_dosen=mysqli_fetch_array($dosen)) {
+                      $foto_dosen=$t_dosen['foto_dosen'];
+                      ?>
+                      <tr>
+                        <td>
+                          <a href="jurusan_has_dosen?id=<?= $t_dosen['id']; ?>&aksi=hapus" onclick="return confirm('Hapus data ini ?')">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="4" y1="7" x2="20" y2="7" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
+                          </a>
+                        </td>
+                        <td><?= $no++; ?>.</td>
+                        <td><?= $t_dosen['nip']; ?></td>
+                        <td><?= $t_dosen['nama_dosen']; ?></td>
+                        <td><?= $t_dosen['jenis_kelamin']; ?></td>
+                        <td><?= $t_dosen['agama']; ?></td>
+                        <td><?= $t_dosen['alamat']; ?></td>
+                        <td><?= $t_dosen['tmp_lhr_dosen']; ?>, <?= tgl_indo($t_dosen['tgl_lhr_dosen']); ?></td>
+                        <td><?php 
+                        if ($foto_dosen=='') {
+                          ?>
+                          <img style="width: 60pt;" src="foto_dosen/avatar-blank.png">
+                        <?php }else{ ?>
+                          <img style="width: 60pt;" src="foto_dosen/<?= $t_dosen['foto_dosen']; ?>">
+                          <?php } ?></td>
 
-                          </tr>
-                        <?php } ?>
-                      </tbody>
+                        </tr>
+                      <?php } ?>
                     </table>
                     <!-- ------------ -->
                   </div>

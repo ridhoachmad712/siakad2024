@@ -128,29 +128,27 @@ if (isset($_GET['aksi'])=='hapus') {
                       <th>JENIS MK</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <?php 
-                    $no=1;
-                    $matkul=mysqli_query($koneksi,"SELECT * FROM prodi_has_matkul
-                      INNER JOIN mata_kuliah ON prodi_has_matkul.kode_matkul=mata_kuliah.kode_matkul
-                      LEFT JOIN tbl_jenis_mk ON mata_kuliah.id_jenis_mk=tbl_jenis_mk.id_jenis_mk");
-                    while ($t_matkul=mysqli_fetch_array($matkul)) {
-                      ?>
-                      <tr>
-                        <td>
-                          <a href="jurusan_has_matkul?id=<?= $t_matkul['id']; ?>&aksi=hapus" onclick="return confirm('Hapus data ini ?')">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="4" y1="7" x2="20" y2="7" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
-                          </a>
-                        </td>
-                        <td><?= $no++; ?>.</td>
-                        <td><?= $t_matkul['kode_matkul']; ?></td>
-                        <td><?= $t_matkul['nama_matkul']; ?></td>
-                        <td><?= $t_matkul['sks']; ?></td>
-                        <td><?= $t_matkul['semester']; ?></td>
-                        <td><?= $t_matkul['jenis_mk']; ?></td>
-                      </tr>
-                    <?php } ?>
-                  </tbody>
+                  <?php 
+                  $no=1;
+                  $matkul=mysqli_query($koneksi,"SELECT * FROM prodi_has_matkul
+                    INNER JOIN mata_kuliah ON prodi_has_matkul.kode_matkul=mata_kuliah.kode_matkul
+                    LEFT JOIN tbl_jenis_mk ON mata_kuliah.id_jenis_mk=tbl_jenis_mk.id_jenis_mk WHERE kode_prodi='$kode_prodi'");
+                  while ($t_matkul=mysqli_fetch_array($matkul)) {
+                    ?>
+                    <tr>
+                      <td>
+                        <a href="jurusan_has_matkul?id=<?= $t_matkul['id']; ?>&aksi=hapus" onclick="return confirm('Hapus data ini ?')">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="4" y1="7" x2="20" y2="7" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
+                        </a>
+                      </td>
+                      <td><?= $no++; ?>.</td>
+                      <td><?= $t_matkul['kode_matkul']; ?></td>
+                      <td><?= $t_matkul['nama_matkul']; ?></td>
+                      <td><?= $t_matkul['sks']; ?></td>
+                      <td><?= $t_matkul['semester']; ?></td>
+                      <td><?= $t_matkul['jenis_mk']; ?></td>
+                    </tr>
+                  <?php } ?>
                 </table>
                 <!-- ------------ -->
               </div>

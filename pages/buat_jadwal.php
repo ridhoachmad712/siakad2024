@@ -252,84 +252,85 @@ if (isset($_POST['simpan'])) {
               <th>Dosen Pengajar</th>
             </tr>
           </thead>
-          <tbody>
-            <?php 
-            if (isset($_POST['filter'])) {
-              $no=1;
-              $id_thn_akademik=mysqli_real_escape_string($koneksi, $_POST['id_thn_akademik']);
-              $jadwal=mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar
-                INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
-                INNER JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
-                INNER JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
-                INNER JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE id_thn_akademik='$id_thn_akademik' AND kode_prodi='$kode_prodi' ORDER BY mata_kuliah.semester ASC");
-              while ($t_jadwal=mysqli_fetch_array($jadwal)) {
-                $id_jadwal=$t_jadwal['id_jadwal'];
-                ?>
-                <tr>
-                  <td><a href="buat_jadwal?id=<?= $id_jadwal; ?>&aksi=hapus&id_thn_akademik=<?= $id_thn_akademik; ?>" onclick="return confirm('Hapus data ini ?')">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="4" y1="7" x2="20" y2="7" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
-                  </a></td>
-                  <td><?= $no++; ?>.</td>
-                  <td><?= $t_jadwal['kode_mk']; ?></td>
-                  <td><?= $t_jadwal['nama_matkul']; ?></td>
-                  <td><?= $t_jadwal['sks']; ?></td>
-                  <td><?= $t_jadwal['nama_ruangan']; ?> lantai <?= $t_jadwal['lantai']; ?></td>
-                  <td><?= $t_jadwal['semester']; ?></td>
-                  <td><?= $t_jadwal['nama_hari']; ?> - <?= $t_jadwal['mulai_jam']; ?> - <?= $t_jadwal['sampai_jam']; ?></td>
-                  <td><?= $t_jadwal['nama_dosen']; ?>
-                </td>
-              </tr> 
-            <?php }}elseif(isset($_GET['qwe'])) { 
-              $no=1;
-              $id_thn_akademik=mysqli_real_escape_string($koneksi, $_GET['qwe']);
-              $jadwal=mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar
-                INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
-                INNER JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
-                INNER JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
-                INNER JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE id_thn_akademik='$id_thn_akademik' AND kode_prodi='$kode_prodi' ORDER BY mata_kuliah.semester ASC");
-              while ($t_jadwal=mysqli_fetch_array($jadwal)) {
-                $id_jadwal=$t_jadwal['id_jadwal'];
-                ?>
+          <?php 
+          if (isset($_POST['filter'])) {
+            $no=1;
+            $id_thn_akademik=mysqli_real_escape_string($koneksi, $_POST['id_thn_akademik']);
+            $jadwal=mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar
+              INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
+              INNER JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
+              INNER JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
+              INNER JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE id_thn_akademik='$id_thn_akademik' AND kode_prodi='$kode_prodi' ORDER BY mata_kuliah.semester ASC");
+            while ($t_jadwal=mysqli_fetch_array($jadwal)) {
+              $id_jadwal=$t_jadwal['id_jadwal'];
+              ?>
+              <tr>
+                <td><a href="buat_jadwal?id=<?= $id_jadwal; ?>&aksi=hapus&id_thn_akademik=<?= $id_thn_akademik; ?>" onclick="return confirm('Hapus data ini ?')">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="4" y1="7" x2="20" y2="7" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
+                </a></td>
+                <td><?= $no++; ?>.</td>
+                <td><?= $t_jadwal['kode_mk']; ?></td>
+                <td><?= $t_jadwal['nama_matkul']; ?></td>
+                <td><?= $t_jadwal['sks']; ?></td>
+                <td><?= $t_jadwal['nama_ruangan']; ?> lantai <?= $t_jadwal['lantai']; ?></td>
+                <td><?= $t_jadwal['semester']; ?></td>
+                <td><?= $t_jadwal['nama_hari']; ?> - <?= $t_jadwal['mulai_jam']; ?> - <?= $t_jadwal['sampai_jam']; ?></td>
+                <td><?= $t_jadwal['nama_dosen']; ?>
+              </td>
+            </tr> 
+          <?php }}elseif(isset($_GET['qwe'])) { 
+            $no=1;
+            $id_thn_akademik=mysqli_real_escape_string($koneksi, $_GET['qwe']);
+            $jadwal=mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar
+              INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
+              INNER JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
+              INNER JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
+              INNER JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE id_thn_akademik='$id_thn_akademik' AND kode_prodi='$kode_prodi' ORDER BY mata_kuliah.semester ASC");
+            while ($t_jadwal=mysqli_fetch_array($jadwal)) {
+              $id_jadwal=$t_jadwal['id_jadwal'];
+              ?>
 
-                <tr>
-                  <td><a href="buat_jadwal?id=<?= $id_jadwal; ?>&aksi=hapus&id_thn_akademik=<?= $id_thn_akademik; ?>" onclick="return confirm('Hapus data ini ?')">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="4" y1="7" x2="20" y2="7" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
-                  </a></td>
-                  <td><?= $no++; ?>.</td>
-                  <td><?= $t_jadwal['kode_mk']; ?></td>
-                  <td><?= $t_jadwal['nama_matkul']; ?></td>
-                  <td><?= $t_jadwal['sks']; ?></td>
-                  <td><?= $t_jadwal['nama_ruangan']; ?> lantai <?= $t_jadwal['lantai']; ?></td>
-                  <td><?= $t_jadwal['semester']; ?></td>
-                  <td><?= $t_jadwal['nama_hari']; ?> - <?= $t_jadwal['mulai_jam']; ?> - <?= $t_jadwal['sampai_jam']; ?></td>
-                  <td><?= $t_jadwal['nama_dosen']; ?>
-                </td>
-              </tr> 
-            <?php }} ?>
-          </tbody>
+              <tr>
+                <td><a href="buat_jadwal?id=<?= $id_jadwal; ?>&aksi=hapus&id_thn_akademik=<?= $id_thn_akademik; ?>" onclick="return confirm('Hapus data ini ?')">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="4" y1="7" x2="20" y2="7" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
+                </a></td>
+                <td><?= $no++; ?>.</td>
+                <td><?= $t_jadwal['kode_mk']; ?></td>
+                <td><?= $t_jadwal['nama_matkul']; ?></td>
+                <td><?= $t_jadwal['sks']; ?></td>
+                <td><?= $t_jadwal['nama_ruangan']; ?> lantai <?= $t_jadwal['lantai']; ?></td>
+                <td><?= $t_jadwal['semester']; ?></td>
+                <td><?= $t_jadwal['nama_hari']; ?> - <?= $t_jadwal['mulai_jam']; ?> - <?= $t_jadwal['sampai_jam']; ?></td>
+                <td><?= $t_jadwal['nama_dosen']; ?>
+              </td>
+            </tr> 
+          <?php }} ?>
         </table>
 
 
-        <div class="card-body">
-         <?php 
-         if (isset($_POST['filter']) OR (isset($_GET['qwe']))) {
-          ?>
-          <table>
-            <tr>
-              <td>Total SKS</td>
-              <th>: <?php 
-              $t_sks = mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul WHERE kode_prodi='$kode_prodi' AND id_thn_akademik='$id_thn_akademik'");
-              while ($pilihan=mysqli_fetch_array($t_sks)) {
-                $sks_pilihan [] = $pilihan['sks'];
-              }
-              $hasil_sks = array_sum($sks_pilihan);
-              echo $hasil_sks;
-              ?></th>
-            </tr>
-          </table>
-        <?php } ?>
-      </div>
-      
+        <?php if (isset($_POST['filetr']) OR (isset($_GET['qwe']))) {?>
+          <div class="card-body">
+           <?php 
+           $cek_data=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar WHERE id_thn_akademik='$id_thn_akademik' AND kode_prodi='$kode_prodi' "));
+           if ($cek_data > 0) {
+            ?>
+            <table>
+              <tr>
+                <td>Total SKS</td>
+                <th>: <?php 
+                $t_sks = mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul WHERE kode_prodi='$kode_prodi' AND id_thn_akademik='$id_thn_akademik'");
+                while ($pilihan=mysqli_fetch_array($t_sks)) {
+                  $sks_pilihan [] = $pilihan['sks'];
+                }
+                $hasil_sks = array_sum($sks_pilihan);
+                echo $hasil_sks;
+                ?></th>
+              </tr>
+            </table>
+          <?php } ?>
+        </div>
+      <?php } ?>
+
 
       <!-- ------------ -->
     </div>

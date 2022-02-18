@@ -65,7 +65,7 @@ if (isset($_POST['simpan'])) {
   }else{
     for($j=0;$j<$jumlah_dipilih;$j++){
       $input=mysqli_query($koneksi,"INSERT INTO krs_mhs VALUES(NULL,'$kode_prodi','$id_jadwal[$j]','$username','$id_thn_akademik')");
-      $input=mysqli_query($koneksi,"INSERT INTO khs_mhs VALUES('$kode_prodi','$username','$id_jadwal[$j]','$id_thn_akademik','-','-','-','-','-','-')");
+      $input=mysqli_query($koneksi,"INSERT INTO khs_mhs VALUES('$kode_prodi','$username','$id_jadwal[$j]','$id_thn_akademik','0','0','0','-','-','-')");
       echo "<script>window.alert('$jumlah_dipilih Mata kuliah Berhasil diambil')
       window.location='krs?qwe=$id_thn_akademik'</script>";
     }
