@@ -162,7 +162,7 @@ if ($level=='mhs') {
         LEFT JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
         LEFT JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
         LEFT JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
-        LEFT JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE khs_mhs.kode_prodi='$kode_prodi' AND khs_mhs.id_thn_akademik='$id_thn_akademik' AND khs_mhs.nim_npm='$username'");
+        LEFT JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE khs_mhs.kode_prodi='$kode_prodi' AND khs_mhs.id_thn_akademik='$id_thn_akademik' AND khs_mhs.nim_npm='$username' ORDER BY jadwal_mengajar.id_hari ASC");
       while ($t_khs=mysqli_fetch_array($khs)) {
         ?>
         <tr>
