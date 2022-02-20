@@ -79,6 +79,24 @@ if (isset($_POST['simpan'])) {
     window.location='buat_jadwal?qwe=$id_thn_akademik'</script>";
   }
 }
+function tgl_indo($tanggal){
+  $bulan = array (
+    1 => 'Januari',
+    'Februari',
+    'Maret',
+    'April',
+    'Mei',
+    'Juni',
+    'Juli',
+    'Agustus',
+    'September',
+    'Oktober',
+    'November',
+    'Desember'
+  );
+  $pecahkan = explode('-', $tanggal);
+  return $pecahkan[2] . ' ' . $bulan[ (int)$pecahkan[1] ] . ' ' . $pecahkan[0];
+}
 ?>
 <html lang="en">
 <head>
@@ -214,73 +232,124 @@ if (isset($_POST['simpan'])) {
 
                 </div>
 
-
-                <!-- tampil data -->
-                <table
-                class="table table-vcenter card-table">
-                <thead>
-                  <tr>
-                    <th>Opsi</th>
-                    <th>No</th>
-                    <th>Kode Mk</th>
-                    <th>Nama Mata Kuliah</th>
-                    <th>Jml Mahasiswa</th>
-                    <th>sks</th>
-                    <th>Ruang</th>
-                    <th>Semester</th>
-                    <th>Jam Kuliah</th>
-                    <th>Dosen Pengajar</th>
-                  </tr>
-                </thead>
                 <?php 
-                if (isset($_POST['filter'])) {
-                  $no=1;
-                  $id_thn_akademik=mysqli_real_escape_string($koneksi, $_POST['id_thn_akademik']);
-                  $jadwal=mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar
-                    INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
-                    INNER JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
-                    INNER JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
-                    INNER JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE id_thn_akademik='$id_thn_akademik' AND kode_prodi='$kode_prodi' ORDER BY mata_kuliah.semester ASC");
-                  while ($t_jadwal=mysqli_fetch_array($jadwal)) {
-                    $id_jadwal=$t_jadwal['id_jadwal'];
+                if (isset($_POST['filter']) OR (isset($_GET['qwe']))) {
+                  $jadwal_input_nilai=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM jadwal_input_nilai WHERE id_thn_akademik='$id_thn_akademik'"));
+                  $dari_tgl=$jadwal_input_nilai['dari_tgl'];
+                  if ($dari_tgl=="0000-00-00") {
                     ?>
+                    <div class="alert btn-dark">
+                      <strong><p><i>Perhatian !!!</i><br>
+                      Jadwal Penginputan Nilai Mata kuliah Belum ada</p></strong>
+                    </div>
+                  <?php }else{ ?>
+                   <div class="alert btn-dark">
+                    <p><i>Perhatian !!!</i><br>
+                      Jadwal Penginputan Nilai Mata kuliah dimulai <b style="color: yellow;">(tanggal <?= tgl_indo($dari_tgl); ?> dan berakhir tanggal <?= tgl_indo($jadwal_input_nilai['sampai_tgl']); ?>)</b> mohon diperhatikan untuk Bapak/Ibu Dosen</p>
+                    </div>
+                  <?php }} ?>
+                  <!-- tampil data -->
+                  <table
+                  class="table table-vcenter card-table">
+                  <thead>
                     <tr>
-                      <td>
-                        <a href="get_input_nilai?qwe=<?= $id_thn_akademik; ?>&asd=<?= $id_jadwal; ?>" class="btn btn-info">Input Nilai</a>
-                      </td>
-                      <td><?= $no++; ?>.</td>
-                      <td><?= $t_jadwal['kode_mk']; ?></td>
-                      <td><?= $t_jadwal['nama_matkul']; ?></td>
-                      <td>
-                        <span class="btn btn-yellow">
+                      <th>Opsi</th>
+                      <th>No</th>
+                      <th>Kode Mk</th>
+                      <th>Nama Mata Kuliah</th>
+                      <th>Jml Mahasiswa</th>
+                      <th>sks</th>
+                      <th>Ruang</th>
+                      <th>Semester</th>
+                      <th>Jam Kuliah</th>
+                      <th>Dosen Pengajar</th>
+                    </tr>
+                  </thead>
+                  <?php 
+                  if (isset($_POST['filter'])) {
+                    $no=1;
+                    $id_thn_akademik=mysqli_real_escape_string($koneksi, $_POST['id_thn_akademik']);
+                    $jadwal=mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar
+                      INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
+                      INNER JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
+                      INNER JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
+                      INNER JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE id_thn_akademik='$id_thn_akademik' AND kode_prodi='$kode_prodi' ORDER BY mata_kuliah.semester ASC");
+                    while ($t_jadwal=mysqli_fetch_array($jadwal)) {
+                      $id_jadwal=$t_jadwal['id_jadwal'];
+                      ?>
+                      <tr>
+                        <td>
                           <?php 
-                          $jml_mhs=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM khs_mhs WHERE kode_prodi='$kode_prodi' AND id_thn_akademik='$id_thn_akademik' AND id_jadwal='$id_jadwal'"));
-                          echo $jml_mhs;
-                          ?>
-                        </span>
-                      </td>
-                      <td><?= $t_jadwal['sks']; ?></td>
-                      <td><?= $t_jadwal['nama_ruangan']; ?> lantai <?= $t_jadwal['lantai']; ?></td>
-                      <td><?= $t_jadwal['semester']; ?></td>
-                      <td><?= $t_jadwal['nama_hari']; ?> - <?= $t_jadwal['mulai_jam']; ?> - <?= $t_jadwal['sampai_jam']; ?></td>
-                      <td><?= $t_jadwal['nama_dosen']; ?>
-                    </td>
-                  </tr> 
-                <?php }}elseif(isset($_GET['qwe'])) { 
-                  $no=1;
-                  $id_thn_akademik=mysqli_real_escape_string($koneksi, $_GET['qwe']);
-                  $jadwal=mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar
-                    INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
-                    INNER JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
-                    INNER JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
-                    INNER JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE id_thn_akademik='$id_thn_akademik' AND kode_prodi='$kode_prodi' ORDER BY mata_kuliah.semester ASC");
-                  while ($t_jadwal=mysqli_fetch_array($jadwal)) {
-                    $id_jadwal=$t_jadwal['id_jadwal'];
-                    ?>
+                          $jadwal_input_nilai=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM jadwal_input_nilai WHERE id_thn_akademik='$id_thn_akademik'"));
+                          $tgl_sekarang=date('Y-m-d');
+                          $dari_tgl=$jadwal_input_nilai['dari_tgl'];
+                          $sampai_tgl=$jadwal_input_nilai['sampai_tgl'];
+                          if ($dari_tgl=="0000-00-00") {
+                            ?>
+                            <button class="btn btn-secondary disabled">Input Nilai</button>
+                          <?php }else{ ?>
 
-                    <tr>
-                      <td>
-                        <a href="get_input_nilai?qwe=<?= $id_thn_akademik; ?>&asd=<?= $id_jadwal; ?>" class="btn btn-info">Input Nilai</a>
+                            <?php 
+                            if ($tgl_sekarang >= $dari_tgl AND $tgl_sekarang <= $sampai_tgl) {
+                              ?>
+                              <a href="get_input_nilai?qwe=<?= $id_jadwal; ?>" class="btn btn-info">Input Nilai</a>
+                            <?php }else{ ?>
+                              <button class="btn btn-secondary disabled">Input Nilai</button>
+                            <?php } ?>
+
+                          <?php } ?>
+                        </td>
+                        <td><?= $no++; ?>.</td>
+                        <td><?= $t_jadwal['kode_mk']; ?></td>
+                        <td><?= $t_jadwal['nama_matkul']; ?></td>
+                        <td>
+                          <span class="btn btn-yellow">
+                            <?php 
+                            $jml_mhs=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM khs_mhs WHERE kode_prodi='$kode_prodi' AND id_thn_akademik='$id_thn_akademik' AND id_jadwal='$id_jadwal'"));
+                            echo $jml_mhs;
+                            ?>
+                          </span>
+                        </td>
+                        <td><?= $t_jadwal['sks']; ?></td>
+                        <td><?= $t_jadwal['nama_ruangan']; ?> lantai <?= $t_jadwal['lantai']; ?></td>
+                        <td><?= $t_jadwal['semester']; ?></td>
+                        <td><?= $t_jadwal['nama_hari']; ?> - <?= $t_jadwal['mulai_jam']; ?> - <?= $t_jadwal['sampai_jam']; ?></td>
+                        <td><?= $t_jadwal['nama_dosen']; ?>
+                      </td>
+                    </tr> 
+                  <?php }}elseif(isset($_GET['qwe'])) { 
+                    $no=1;
+                    $id_thn_akademik=mysqli_real_escape_string($koneksi, $_GET['qwe']);
+                    $jadwal=mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar
+                      INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
+                      INNER JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
+                      INNER JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
+                      INNER JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE id_thn_akademik='$id_thn_akademik' AND kode_prodi='$kode_prodi' ORDER BY mata_kuliah.semester ASC");
+                    while ($t_jadwal=mysqli_fetch_array($jadwal)) {
+                      $id_jadwal=$t_jadwal['id_jadwal'];
+                      ?>
+
+                      <tr>
+                        <td>
+                         <?php 
+                         $jadwal_input_nilai=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM jadwal_input_nilai WHERE id_thn_akademik='$id_thn_akademik'"));
+                         $tgl_sekarang=date('Y-m-d');
+                         $dari_tgl=$jadwal_input_nilai['dari_tgl'];
+                         $sampai_tgl=$jadwal_input_nilai['sampai_tgl'];
+                         if ($dari_tgl=="0000-00-00") {
+                          ?>
+                          <button class="btn btn-secondary disabled">Input Nilai</button>
+                        <?php }else{ ?>
+
+                          <?php 
+                          if ($tgl_sekarang >= $dari_tgl AND $tgl_sekarang <= $sampai_tgl) {
+                            ?>
+                            <a href="get_input_nilai?qwe=<?= $id_jadwal; ?>" class="btn btn-info">Input Nilai</a>
+                          <?php }else{ ?>
+                            <button class="btn btn-secondary disabled">Input Nilai</button>
+                          <?php } ?>
+
+                        <?php } ?>
                       </td>
                       <td><?= $no++; ?>.</td>
                       <td><?= $t_jadwal['kode_mk']; ?></td>

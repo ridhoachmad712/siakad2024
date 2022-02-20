@@ -221,25 +221,7 @@ if (isset($_POST['simpan'])) {
                 </form>
 
 
-                <?php 
-                if  (isset($_GET['qwe'])) {
-                  ?>
-                  <div class="card-body">
-                    <table>
-                      <tr>
-                        <td>Total SKS</td>
-                        <th>: <?php 
-                        $t_sks = mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul WHERE kode_prodi='$kode_prodi' AND id_thn_akademik='$id_thn_akademik'");
-                        while ($pilihan=mysqli_fetch_array($t_sks)) {
-                          $sks_pilihan [] = $pilihan['sks'];
-                        }
-                        $hasil_sks = array_sum($sks_pilihan);
-                        echo $hasil_sks;
-                        ?></th>
-                      </tr>
-                    </table>
-                  </div>
-                <?php } ?>
+               
 
                 <!-- ------------ -->
               </div>

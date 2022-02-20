@@ -27,6 +27,7 @@ if(isset($_POST["query"]))
 					<th>KODE FAKULTAS</th>
 					<th>NAMA FAKULTAS</th>
 					<th>Jumlah Jurusan/Prodi</th>
+					<th>Ruangan</th>
 					<th>OPSI</th>
 				</tr>
 			</thead>
@@ -42,10 +43,18 @@ if(isset($_POST["query"]))
 						<td><?= $t_fakultas['kode_fakultas']; ?></td>
 						<td style="text-transform: capitalize;"><?= $t_fakultas['nama_fakultas']; ?></td>
 						<td>
-							<a href="fak-has-jur?kode_fakultas=<?= $kode_fakultas; ?>" class="btn btn-info">
+							<a href="fak-has-jur?kode_fakultas=<?= $kode_fakultas; ?>" class="btn">
 								<?php 
 								$jumlah_jurusan=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM fakultas_has_jurusan WHERE kode_fakultas='$kode_fakultas'"));
 								echo "$jumlah_jurusan Jurusan/Prodi";
+								?>
+							</a>
+						</td>
+						<td>
+							<a href="ruangan?kode_fakultas=<?= $kode_fakultas; ?>" class="btn">
+								<?php 
+								$jumlah_ruang=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM tbl_ruangan WHERE kode_fakultas='$kode_fakultas'"));
+								echo "$jumlah_ruang Ruangan";
 								?>
 							</a>
 						</td>

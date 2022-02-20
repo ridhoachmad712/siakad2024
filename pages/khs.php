@@ -115,33 +115,21 @@ if ($level=='mhs') {
                               </tr>
                               <tr>
                                 <th>Penasehat Akademik</th>
-                                <td>:</td>
-                              </tr>
-                              <tr>
-                                <th>Tahun Akademik</th>
-                                <td>
+                                <td>: 
                                  <?php 
-                                 if (isset($_POST['filter'])) {
-                                  $id_thn_akademik=mysqli_real_escape_string($koneksi, $_POST['id_thn_akademik']);
-                                  ?>
-                                  <select name="id_thn_akademik" class="form-select" required>
-                                    <?php
-                                    $thn_akademik="SELECT * FROM thn_akademik ORDER BY thn_akademik DESC";
-                                    $sql_thn_akademik=mysqli_query($koneksi, $thn_akademik);
-                                    while ($data_thn_akademik=mysqli_fetch_array($sql_thn_akademik)) {
-                                      ?>
-                                      <option value="<?= $data_thn_akademik['id_thn_akademik'] ?>" <?= ($data_thn_akademik['id_thn_akademik'] == $id_thn_akademik)? "selected": "" ?>> 
-                                        <?= $data_thn_akademik['thn_akademik']?> - Semester <?= $data_thn_akademik['ket']?>
-                                      </option>
-                                      <?php                     
-                                    }
-                                    ?>      
-                                  </select>
-                                  <?php 
-                                }elseif (isset($_GET['qwe'])) {
-                                 $id_thn_akademik=mysqli_real_escape_string($koneksi, $_GET['qwe']);
+                                 $pa=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM mhs_has_pa INNER JOIN dosen ON mhs_has_pa.nip=dosen.nip WHERE nim_npm='$username'"));
                                  ?>
-                                 <select name="id_thn_akademik" class="form-select" required>
+                                 <?= $pa['nama_dosen']; ?>
+                               </td>
+                             </tr>
+                             <tr>
+                              <th>Tahun Akademik</th>
+                              <td>
+                               <?php 
+                               if (isset($_POST['filter'])) {
+                                $id_thn_akademik=mysqli_real_escape_string($koneksi, $_POST['id_thn_akademik']);
+                                ?>
+                                <select name="id_thn_akademik" class="form-select" required>
                                   <?php
                                   $thn_akademik="SELECT * FROM thn_akademik ORDER BY thn_akademik DESC";
                                   $sql_thn_akademik=mysqli_query($koneksi, $thn_akademik);
@@ -154,128 +142,145 @@ if ($level=='mhs') {
                                   }
                                   ?>      
                                 </select>
-
-                              <?php }else{ ?>
-
-                               <select class="form-select" name="id_thn_akademik" required="required">
-                                <option value="">Tahun Akademik</option>
                                 <?php 
-                                $thn_akademik=mysqli_query($koneksi,"SELECT * FROM thn_akademik ORDER BY thn_akademik DESC");
-                                while ($t_akademik=mysqli_fetch_array($thn_akademik)) {
-                                 ?>
-                                 <option value="<?= $t_akademik['id_thn_akademik']; ?>"><?= $t_akademik['thn_akademik']; ?> - Semester <?= $t_akademik['ket']; ?></option>
-                               <?php } ?>
-                             </select>
+                              }elseif (isset($_GET['qwe'])) {
+                               $id_thn_akademik=mysqli_real_escape_string($koneksi, $_GET['qwe']);
+                               ?>
+                               <select name="id_thn_akademik" class="form-select" required>
+                                <?php
+                                $thn_akademik="SELECT * FROM thn_akademik ORDER BY thn_akademik DESC";
+                                $sql_thn_akademik=mysqli_query($koneksi, $thn_akademik);
+                                while ($data_thn_akademik=mysqli_fetch_array($sql_thn_akademik)) {
+                                  ?>
+                                  <option value="<?= $data_thn_akademik['id_thn_akademik'] ?>" <?= ($data_thn_akademik['id_thn_akademik'] == $id_thn_akademik)? "selected": "" ?>> 
+                                    <?= $data_thn_akademik['thn_akademik']?> - Semester <?= $data_thn_akademik['ket']?>
+                                  </option>
+                                  <?php                     
+                                }
+                                ?>      
+                              </select>
 
-                           <?php } ?>
-                         </td>
-                       </tr>
-                       <tr>
-                        <th></th>
-                        <td><input type="submit" class="btn btn-info" value="Refresh" name="filter"></td>
-                      </tr>
-                    </thead>
-                  </table>
-                </form>
+                            <?php }else{ ?>
 
-              </div>
+                             <select class="form-select" name="id_thn_akademik" required="required">
+                              <option value="">Tahun Akademik</option>
+                              <?php 
+                              $thn_akademik=mysqli_query($koneksi,"SELECT * FROM thn_akademik ORDER BY thn_akademik DESC");
+                              while ($t_akademik=mysqli_fetch_array($thn_akademik)) {
+                               ?>
+                               <option value="<?= $t_akademik['id_thn_akademik']; ?>"><?= $t_akademik['thn_akademik']; ?> - Semester <?= $t_akademik['ket']; ?></option>
+                             <?php } ?>
+                           </select>
+
+                         <?php } ?>
+                       </td>
+                     </tr>
+                     <tr>
+                      <th></th>
+                      <td><input type="submit" class="btn btn-info" value="Refresh" name="filter"></td>
+                    </tr>
+                  </thead>
+                </table>
+              </form>
+
             </div>
           </div>
-
         </div>
 
-        <?php 
-        if (isset($_POST['filter'])) {
-         ?>
-         <div class="card-body">
-          <table>
-            <tr>
-              <td><a class="btn btn-yellow" target="_blank" href="cetak/khs?qwe=<?= $id_thn_akademik; ?>" style="text-decoration: none;">Cetak KHS</a></td>          
-            </tr>
-          </table>
-        </div>
-      <?php } ?>
-      <!-- tampil data -->
-      <table
-      class="table table-vcenter card-table">
-      <thead>
-        <tr>
-          <th>No</th>
-          <th>Kode Mk</th>
-          <th>Nama Mata Kuliah</th>
-          <th>sks</th>
-          <th>Ruang</th>
-          <th>Semester</th>
-          <th>Jam Kuliah</th>
-          <th>Dosen</th>
-          <th>Nilai</th>
-          <th>Grade</th>
-          <th>Bobot</th>
-        </tr>
-      </thead>
+      </div>
+
       <?php 
       if (isset($_POST['filter'])) {
-        $no=1;
-        $id_thn_akademik=$_POST['id_thn_akademik'];
-        $khs=mysqli_query($koneksi,"SELECT * FROM khs_mhs
-          INNER JOIN jadwal_mengajar ON khs_mhs.id_jadwal=jadwal_mengajar.id_jadwal
-          LEFT JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
-          LEFT JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
-          LEFT JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
-          LEFT JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE khs_mhs.kode_prodi='$kode_prodi' AND khs_mhs.id_thn_akademik='$id_thn_akademik' AND khs_mhs.nim_npm='$username'");
-        while ($t_khs=mysqli_fetch_array($khs)) {
-          ?>
-          <tr>
-            <td><?= $no++; ?>.</td>
-            <td><?= $t_khs['kode_mk']; ?></td>
-            <td><?= $t_khs['nama_matkul']; ?></td>
-            <td><?= $t_khs['sks']; ?></td>
-            <td><?= $t_khs['nama_ruangan']; ?> - Lantai <?= $t_khs['lantai']; ?></td>
-            <td><?= $t_khs['semester']; ?></td>
-            <td><?= $t_khs['nama_hari']; ?> - <?= $t_khs['mulai_jam']; ?> - <?= $t_khs['sampai_jam']; ?></td>
-            <td><?= $t_khs['nama_dosen']; ?></td>
-            <td><?= $t_khs['nilai_akhir']; ?></td>
-            <td><?= $t_khs['grade']; ?></td>
-            <td><?= $t_khs['bobot']; ?></td>
-          </tr> 
-        <?php }} ?>
-      </table>
-
-      <div class="card-body">
-       <?php 
-       if (isset($_POST['filter'])) {
-        ?>
-
+       ?>
+       <div class="card-body">
         <table>
           <tr>
-            <td>Total SKS yang diambil</td>
-            <th>: 
-             <?php 
-             $cek_data=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM khs_mhs WHERE nim_npm='$username' AND kode_prodi='$kode_prodi' AND id_thn_akademik='$id_thn_akademik'"));
-             if ($cek_data > 0) {
-               ?>
-               <?php 
-               $t_sks = mysqli_query($koneksi,"SELECT * FROM khs_mhs INNER JOIN 
-                jadwal_mengajar ON khs_mhs.id_jadwal=jadwal_mengajar.id_jadwal
-                LEFT JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul WHERE nim_npm='$username' AND khs_mhs.kode_prodi='$kode_prodi' AND khs_mhs.id_thn_akademik='$id_thn_akademik'");
-               while ($pilihan=mysqli_fetch_array($t_sks)) {
-                $jum_sks [] = $pilihan['sks'];
-              }
-              $hasil_sks = array_sum($jum_sks);
-              echo $hasil_sks;
-              ?>
-            <?php } ?>
-          </th>
-        </tr>
-        <tr>
-          <td>Indeks Prestasi Semester</td>
-          <td>: </td>
-        </tr>
-      </table>
-
+            <td><a class="btn btn-yellow" target="_blank" href="cetak/khs?qwe=<?= $id_thn_akademik; ?>" style="text-decoration: none;">Cetak KHS</a></td>          
+          </tr>
+        </table>
+      </div>
     <?php } ?>
-  </div>
-  <!-- ------------ -->
+    <!-- tampil data -->
+    <table
+    class="table table-vcenter card-table">
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Kode Mk</th>
+        <th>Nama Mata Kuliah</th>
+        <th>sks</th>
+        <th>Ruang</th>
+        <th>Semester</th>
+        <th>Jam Kuliah</th>
+        <th>Dosen</th>
+        <th>Nilai</th>
+        <th>Grade</th>
+        <th>Bobot</th>
+      </tr>
+    </thead>
+    <?php 
+    if (isset($_POST['filter'])) {
+      $no=1;
+      $id_thn_akademik=$_POST['id_thn_akademik'];
+      $khs=mysqli_query($koneksi,"SELECT * FROM khs_mhs
+        INNER JOIN jadwal_mengajar ON khs_mhs.id_jadwal=jadwal_mengajar.id_jadwal
+        LEFT JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
+        LEFT JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
+        LEFT JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
+        LEFT JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE khs_mhs.kode_prodi='$kode_prodi' AND khs_mhs.id_thn_akademik='$id_thn_akademik' AND khs_mhs.nim_npm='$username' ORDER BY jadwal_mengajar.id_hari ASC");
+      while ($t_khs=mysqli_fetch_array($khs)) {
+        ?>
+        <tr>
+          <td><?= $no++; ?>.</td>
+          <td><?= $t_khs['kode_mk']; ?></td>
+          <td><?= $t_khs['nama_matkul']; ?></td>
+          <td><?= $t_khs['sks']; ?></td>
+          <td><?= $t_khs['nama_ruangan']; ?> - Lantai <?= $t_khs['lantai']; ?></td>
+          <td><?= $t_khs['semester']; ?></td>
+          <td><?= $t_khs['nama_hari']; ?> - <?= $t_khs['mulai_jam']; ?> - <?= $t_khs['sampai_jam']; ?></td>
+          <td><?= $t_khs['nama_dosen']; ?></td>
+          <td><?= $t_khs['nilai_akhir']; ?></td>
+          <td><?= $t_khs['grade']; ?></td>
+          <td><?= $t_khs['bobot']; ?></td>
+        </tr> 
+      <?php }} ?>
+    </table>
+
+    <div class="card-body">
+     <?php 
+     if (isset($_POST['filter'])) {
+      ?>
+
+      <table>
+        <tr>
+          <td>Total SKS yang diambil</td>
+          <th>: 
+           <?php 
+           $cek_data=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM khs_mhs WHERE nim_npm='$username' AND kode_prodi='$kode_prodi' AND id_thn_akademik='$id_thn_akademik'"));
+           if ($cek_data > 0) {
+             ?>
+             <?php 
+             $t_sks = mysqli_query($koneksi,"SELECT * FROM khs_mhs INNER JOIN 
+              jadwal_mengajar ON khs_mhs.id_jadwal=jadwal_mengajar.id_jadwal
+              LEFT JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul WHERE nim_npm='$username' AND khs_mhs.kode_prodi='$kode_prodi' AND khs_mhs.id_thn_akademik='$id_thn_akademik'");
+             while ($pilihan=mysqli_fetch_array($t_sks)) {
+              $jum_sks [] = $pilihan['sks'];
+            }
+            $hasil_sks = array_sum($jum_sks);
+            echo $hasil_sks;
+            ?>
+          <?php } ?>
+        </th>
+      </tr>
+      <tr>
+        <td>Indeks Prestasi Semester</td>
+        <td>: </td>
+      </tr>
+    </table>
+
+  <?php } ?>
+</div>
+<!-- ------------ -->
 </div>
 </div>
 </div>

@@ -39,6 +39,7 @@ if (isset($_POST['tambah'])) {
   $r_data=mysqli_fetch_array($data);
   $id_thn_akademik=$r_data['id_thn_akademik'];
   $input2=mysqli_query($koneksi,"INSERT INTO jadwal_penawaran VALUES(NULL,'$id_thn_akademik','0000-00-00','0000-00-00')");
+  $input2=mysqli_query($koneksi,"INSERT INTO jadwal_input_nilai VALUES(NULL,'$id_thn_akademik','0000-00-00','0000-00-00')");
   if ($input == 1) {
     echo "<script>window.alert('Tahun Akademik $thn_akademik Berhasil di tambahkan !!!')
     window.location='thn_akademik'</script>";
@@ -75,6 +76,14 @@ if (isset($_POST['set_jadwal'])) {
   $sampai_tgl=mysqli_real_escape_string($koneksi, $_POST['sampai_tgl']);
   $update=mysqli_query($koneksi,"UPDATE jadwal_penawaran SET dari_tgl='$dari_tgl', sampai_tgl='$sampai_tgl' WHERE id_thn_akademik='$id_thn_akademik'");
   echo "<script>window.alert('Jadwal Penawaran Berhasil di atur !!!')
+  window.location='thn_akademik'</script>";
+}
+if (isset($_POST['set_jadwal_nilai'])) {
+  $id_thn_akademik=mysqli_real_escape_string($koneksi, $_POST['id_thn_akademik']);
+  $dari_tgl=mysqli_real_escape_string($koneksi, $_POST['dari_tgl']);
+  $sampai_tgl=mysqli_real_escape_string($koneksi, $_POST['sampai_tgl']);
+  $update=mysqli_query($koneksi,"UPDATE jadwal_input_nilai SET dari_tgl='$dari_tgl', sampai_tgl='$sampai_tgl' WHERE id_thn_akademik='$id_thn_akademik'");
+  echo "<script>window.alert('Jadwal Input Nilai Berhasil di atur !!!')
   window.location='thn_akademik'</script>";
 }
 function tgl_indo($tanggal){
@@ -164,6 +173,7 @@ function tgl_indo($tanggal){
                     <th>TAHUN AKADEMIK</th> 
                     <th>Semester</th>
                     <th>Jadwal Penawaran Mata Kuliah</th>
+                    <th>Jadwal Input Nilai Mahasiswa</th>
                     <th>Opsi</th>
                   </thead>
                   <tbody>
@@ -225,21 +235,73 @@ function tgl_indo($tanggal){
                       </div>
 
                     </td>
+                    <!-- input nilai -->
+
                     <td>
-                      <a onclick="return confirm('Hapus data ini ?')" href="thn_akademik?aksi=hapus&id=<?= $t_akademik['id_thn_akademik']; ?>" class="btn btn-danger">Hapus</a>
-                    </td>
-                  </tr>
-                <?php } ?>
-              </tbody>
-            </table>
-            <!-- ------------ -->
-          </div>
-        </div>
+                      <?php 
+                      $i=mysqli_query($koneksi,"SELECT * FROM jadwal_input_nilai WHERE id_thn_akademik='$id_thn_akademik'");
+                      $row_i=mysqli_fetch_array($i);
+                      $mulai_tgl=$row_i['dari_tgl'];
+                      ?>
+                      <?php 
+                      if ($mulai_tgl=="0000-00-00") {
+                        echo "Jadwal Belum diatur";
+                      }else{
+                       ?>
+                       <?= tgl_indo($row_i['dari_tgl']); ?> Sampai <?= tgl_indo($row_i['sampai_tgl']); ?>
+                     <?php } ?>
+                     <a href="" data-bs-toggle="modal" data-bs-target="#modal-simple2<?= $t_akademik['id_thn_akademik']; ?>">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /><circle cx="12" cy="12" r="3" /></svg>
+                    </a>
+
+                    <div class="modal modal-blur fade" id="modal-simple2<?= $t_akademik['id_thn_akademik']; ?>" tabindex="-1" role="dialog" aria-hidden="true">
+                      <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                          <form action="" method="post">
+                            <div class="modal-header">
+                              <h5 class="modal-title">Atur Jadwal Input Nilai Tahun Akademik <?= $t_akademik['thn_akademik']; ?></h5>
+                              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                             <div class="form-group">
+                              <label>Mulai Tanggal</label>
+                              <input type="hidden" name="id_thn_akademik" value="<?= $id_thn_akademik; ?>">
+                              <input type="date" name="dari_tgl" class="form-control" value="<?= $row_i['dari_tgl']; ?>" required="required">
+                            </div><br>
+                            <div class="form-group">
+                              <label>Sampai Tanggal</label>
+                              <input type="date" name="sampai_tgl" value="<?= $row_i['sampai_tgl']; ?>" class="form-control" required="required">
+                            </div>
+                          </div>
+                          <div class="modal-footer">
+                            <button type="button" class="btn me-auto" data-bs-dismiss="modal">Close</button>
+                            <button type="submit" name="set_jadwal_nilai" class="btn btn-info">
+                              Simpan
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+
+                </td>
+
+                <!-- batas -->
+                <td>
+                  <a onclick="return confirm('Hapus data ini ?')" href="thn_akademik?aksi=hapus&id=<?= $t_akademik['id_thn_akademik']; ?>" class="btn btn-danger">Hapus</a>
+                </td>
+              </tr>
+            <?php } ?>
+          </tbody>
+        </table>
+        <!-- ------------ -->
       </div>
-
-
     </div>
   </div>
+
+
+</div>
+</div>
 </div>
 <?php 
 require_once"../template/footer.php";

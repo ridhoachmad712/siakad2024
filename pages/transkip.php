@@ -86,41 +86,7 @@ if ($level=='mhs') {
                 <div class="table-responsive">
                   <div class="my-2 my-md-0 flex-grow-1 flex-md-grow-0 order-first order-md-last">
 
-                    <div class="col-lg-6">
-                      <div class="card">
-                        <div class="card-body">
-
-                          <form action="" method="post">
-                            <table
-                            class="table table-vcenter card-table">
-                            <thead>
-                              <tr>
-                                <th>Tahun/Angkatan</th>
-                                <td>: <?= $tampil_mhs['thn_masuk']; ?></td>
-                              </tr>
-                              <tr>
-                                <th>NIM</th>
-                                <td>: <?= $tampil_mhs['nim_npm']; ?></td>
-                              </tr>
-                              <tr>
-                                <th>Nama</th>
-                                <td>: <?= $tampil_mhs['nama_mhs']; ?></td>
-                              </tr>
-                              <tr>
-                                <th>Jurusan/Program Studi</th>
-                                <td>:</td>
-                              </tr>
-                              <tr>
-                                <th>Penasehat Akademik</th>
-                                <td>:</td>
-                              </tr>
-                            </thead>
-                          </table>
-                        </form>
-
-                      </div>
-                    </div>
-                  </div>
+                   
 
                 </div>
 

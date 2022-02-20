@@ -127,6 +127,7 @@ if (isset($_GET['aksi'])=='hapus') {
                         <TH>AGAMA</TH>
                         <TH>ALAMAT</TH>
                         <th>TTL</th>
+                        <th>Mhs Perwalian</th>
                         <TH>FOTO</TH>
                       </tr>
                     </thead>
@@ -138,6 +139,7 @@ if (isset($_GET['aksi'])=='hapus') {
                       LEFT JOIN tbl_agama ON dosen.id_agama=tbl_agama.id_agama WHERE prodi_has_dosen.kode_prodi='$kode_prodi'");
                     while ($t_dosen=mysqli_fetch_array($dosen)) {
                       $foto_dosen=$t_dosen['foto_dosen'];
+                      $nip=$t_dosen['nip'];
                       ?>
                       <tr>
                         <td>
@@ -152,6 +154,14 @@ if (isset($_GET['aksi'])=='hapus') {
                         <td><?= $t_dosen['agama']; ?></td>
                         <td><?= $t_dosen['alamat']; ?></td>
                         <td><?= $t_dosen['tmp_lhr_dosen']; ?>, <?= tgl_indo($t_dosen['tgl_lhr_dosen']); ?></td>
+                        <td>
+                          <a href="dosen_has_mhs?nip=<?= $nip; ?>" class="btn">
+                            <?php 
+                            $mhs_pa=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM mhs_has_pa WHERE nip='$nip'"));
+                            echo "$mhs_pa Mahasiswa";
+                            ?>
+                          </a>
+                        </td>
                         <td><?php 
                         if ($foto_dosen=='') {
                           ?>

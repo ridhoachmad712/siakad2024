@@ -41,6 +41,14 @@ if ($level=='mhs') {
 $orgtua=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM tbl_org_tua WHERE nim_npm='$username'"));
 // 
 
+// MAHASISWA
+if ($level=='dosen') {
+  $dosen=mysqli_query($koneksi,"SELECT * FROM dosen
+    INNER JOIN tbl_jk ON dosen.id_jk=tbl_jk.id_jk
+    INNER JOIN tbl_agama ON dosen.id_agama=tbl_agama.id_agama WHERE nip='$username'");
+  $tampil_dosen=mysqli_fetch_array($dosen);
+}
+
 if (isset($_POST['simpan_mhs'])) {
   // update mhs
   $nama_mhs=$_POST['nama_mhs'];
@@ -86,6 +94,18 @@ if (isset($_POST['simpan_mhs'])) {
 echo "<script>window.alert('Data anda berhasil di simpan')
 window.location='dashboard'</script>";
 }
+
+if (isset($_POST['simpan_dosen'])) {
+  $nama_dosen=$_POST['nama_dosen'];
+  $id_jk=$_POST['id_jk'];
+  $id_agama=$_POST['id_agama'];
+  $alamat=$_POST['alamat'];
+  $tmp_lhr_dosen=$_POST['tmp_lhr_dosen'];
+  $tgl_lhr_dosen=$_POST['tgl_lhr_dosen'];
+  $update=mysqli_query($koneksi,"UPDATE dosen SET nama_dosen='$nama_dosen', id_jk='$id_jk', id_agama='$id_agama', alamat='$alamat', tmp_lhr_dosen='$tmp_lhr_dosen', tgl_lhr_dosen='$tgl_lhr_dosen' WHERE nip='$username'");
+  echo "<script>window.alert('Data anda berhasil di simpan')
+  window.location='dashboard'</script>";
+}
 ?>
 <html lang="en">
 <head>
@@ -126,9 +146,7 @@ window.location='dashboard'</script>";
 
 
             <?php 
-
             if ($level=='admin') {
-
               ?>
 
               <div class="col-sm-6 col-lg-3">
@@ -290,12 +308,12 @@ window.location='dashboard'</script>";
                         </div>
                       </div>
                       <div class="d-flex">
-                        <a href="#" class="card-btn btn-btn-info">
+                        <a href="#" class="card-btn btn-btn-info" data-bs-toggle="modal" data-bs-target="#ubahfotomhs">
                           <!-- Download SVG icon from http://tabler-icons.io/i/photo -->
                           <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="15" y1="8" x2="15.01" y2="8" /><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M4 15l4 -4a3 5 0 0 1 3 0l5 5" /><path d="M14 14l1 -1a3 5 0 0 1 3 0l2 2" /></svg> 
                           Ubah Foto
                         </a>
-                        <a href="#" class="card-btn">
+                        <a href="#" class="card-btn" data-bs-toggle="modal" data-bs-target="#ubahpassmhs">
                           <!-- Download SVG icon from http://tabler-icons.io/i/key -->
                           <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><circle cx="8" cy="15" r="4" /><line x1="10.85" y1="12.15" x2="19" y2="4" /><line x1="18" y1="5" x2="20" y2="7" /><line x1="15" y1="8" x2="17" y2="10" /></svg>
                         Ubah Password</a>
@@ -307,7 +325,12 @@ window.location='dashboard'</script>";
                 </tr>
                 <tr>
                   <td>Penasehat Akademik (PA)</td>
-                  <td>:</td>
+                  <td>: 
+                    <?php 
+                    $pa=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM mhs_has_pa INNER JOIN dosen ON mhs_has_pa.nip=dosen.nip WHERE nim_npm='$username'"));
+                    ?>
+                    <?= $pa['nama_dosen']; ?>
+                  </td>
                 </tr>
                 <tr>
                   <td>Jurusan / Prodi</td>
@@ -317,7 +340,7 @@ window.location='dashboard'</script>";
                   <td>Angkatan</td>
                   <td>: <?= $tampil_mhs['thn_masuk']; ?></td>
                 </tr>
-                 <tr>
+                <tr>
                   <td>Status</td>
                   <td>: <?= $tampil_mhs['status_mhs']; ?></td>
                 </tr>
@@ -571,6 +594,68 @@ window.location='dashboard'</script>";
 </div>
 
 
+<!-- modal ubah foto -->
+<form action="" method="post" enctype="multipart/form-data">
+  <div class="modal modal-blur fade" id="ubahfotomhs" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-status bg-secondary"></div>
+        <div class="modal-body text-center py-4">
+          <h3>Ubah Foto</h3>
+          <div class="mb-3">
+            <input type="file" name="foto_mhs" accept="image/*" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="w-100">
+            <div class="row">
+
+              <div class="col">
+                <input type="submit" name="ubahfotomhs" class="btn btn-info w-100" value="Ubah">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+<!--  -->
+
+<!-- modal ubah pass -->
+<form action="" method="post" enctype="multipart/form-data">
+  <div class="modal modal-blur fade" id="ubahpassmhs" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-status bg-secondary"></div>
+        <div class="modal-body text-center py-4">
+          <h3>Ubah Password</h3>
+          <div class="mb-3">
+            <input type="password" name="password" placeholder="Password baru" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <input type="password" name="password2" placeholder="Konfirmasi Password baru" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="w-100">
+            <div class="row">
+
+              <div class="col">
+                <input type="submit" name="ubahpass" class="btn btn-info w-100" value="Ubah">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+<!--  -->
+
+
 <?php }elseif ($level=="Jurusan/Prodi") {  ?>
 
 
@@ -649,6 +734,340 @@ window.location='dashboard'</script>";
 </div>
 
 
+
+
+<?php }elseif ($level=="dosen") {?>
+
+ <div class="row">
+
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-body">
+
+        <div class="table-responsive">
+          <table class="table">
+            <tr>
+              <td colspan="2">
+
+
+                <div class="card">
+                  <div class="card-body p-4 text-center">
+                    <?php 
+                    if ($tampil_dosen['foto_dosen']=='') {
+                     ?>
+                     <span class="avatar avatar-xl mb-3 avatar-rounded" style="background-image: url(foto_dosen/avatar-blank.png)"></span>
+                   <?php }else{ ?>
+                    <span class="avatar avatar-xl mb-3 avatar-rounded" style="background-image: url(foto_dosen/<?= $tampil_dosen['foto_dosen']; ?>)"></span>
+                  <?php } ?>
+                  <h3 class="m-0 mb-1"><a href="#"><?= $tampil_dosen['nama_dosen']; ?></a></h3>
+                  <div class="mt-3">
+                    <span class="badge bg-success-lt">NIP : <?= $tampil_dosen['nip']; ?></span>
+                  </div>
+                </div>
+                <div class="d-flex">
+                  <a href="#" class="card-btn btn-btn-info" data-bs-toggle="modal" data-bs-target="#ubahfotodosen">
+                    <!-- Download SVG icon from http://tabler-icons.io/i/photo -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="15" y1="8" x2="15.01" y2="8" /><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M4 15l4 -4a3 5 0 0 1 3 0l5 5" /><path d="M14 14l1 -1a3 5 0 0 1 3 0l2 2" /></svg> 
+                    Ubah Foto
+                  </a>
+                  <a href="#" class="card-btn" data-bs-toggle="modal" data-bs-target="#ubahpassdosen">
+                    <!-- Download SVG icon from http://tabler-icons.io/i/key -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><circle cx="8" cy="15" r="4" /><line x1="10.85" y1="12.15" x2="19" y2="4" /><line x1="18" y1="5" x2="20" y2="7" /><line x1="15" y1="8" x2="17" y2="10" /></svg>
+                  Ubah Password</a>
+                </div>
+              </div>
+
+
+            </td>
+          </tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="col-lg-8">
+  <div class="card">
+    <div class="card-body">
+
+      <form action="" method="post">
+
+
+        <div class="col-md-12">
+          <div class="card">
+            <ul class="nav nav-tabs" data-bs-toggle="tabs">
+              <li class="nav-item">
+                <a href="#tabs-home-7" class="nav-link active" data-bs-toggle="tab">Data Diri</a>
+              </li>
+             <!--  <li class="nav-item">
+                <a href="#tabs-profile-7" class="nav-link" data-bs-toggle="tab">Data Orang Tua</a>
+              </li> -->
+
+              <li class="nav-item ms-auto">
+                <input type="submit" name="simpan_dosen" class="btn btn-info" value="Simpan">
+              </li>
+            </ul>
+            <div class="card-body">
+              <div class="tab-content">
+                <div class="tab-pane active show" id="tabs-home-7">
+                  <div>
+
+                    <div class="row">
+                      <div class="col-lg-6">
+
+                        <div class="mb-3">
+                          <label>NIP</label>
+                          <input type="text" readonly name="nip" value="<?= $tampil_dosen['nip']; ?>" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                          <label>Nama Lengkap</label>
+                          <input type="text" name="nama_dosen" value="<?= $tampil_dosen['nama_dosen']; ?>" class="form-control">
+                        </div>
+
+
+
+                        <div class="mb-3">
+                          <label>Tempat lahir</label>
+                          <input type="text" name="tmp_lhr_dosen" value="<?= $tampil_dosen['tmp_lhr_dosen']; ?>" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                          <label>Tanggal lahir</label>
+                          <input type="date" name="tgl_lhr_dosen" class="form-control" value="<?= $tampil_dosen['tgl_lhr_dosen']; ?>">
+                        </div>
+
+                      </div>
+
+                      <div class="col-lg-6">
+
+
+                       <div class="mb-3">
+                        <label>Jenis Kelamin</label>
+                        <select name="id_jk" class="form-control" id="id_jk">
+                          <?php
+                          $query_jk="SELECT * FROM tbl_jk";
+                          $sql_jk=mysqli_query($koneksi, $query_jk);
+                          while ($data_jk=mysqli_fetch_array($sql_jk)) {
+                            ?>
+                            <option value="<?= $data_jk['id_jk'] ?>" <?= ($data_jk['jenis_kelamin'] == $tampil_dosen['jenis_kelamin'])? "selected": "" ?>> 
+                              <?= $data_jk['jenis_kelamin']?>
+                            </option>
+
+                            <?php                     
+                          }
+                          ?>      
+                        </select>
+                      </div>
+
+                      <div class="mb-3">
+                        <label>Agama</label>
+                        <select name="id_agama" class="form-control" id="id_agama">
+                          <?php
+                          $query_agama="SELECT * FROM tbl_agama";
+                          $sql_agama=mysqli_query($koneksi, $query_agama);
+                          while ($data_agama=mysqli_fetch_array($sql_agama)) {
+                            ?>
+                            <option value="<?= $data_agama['id_agama'] ?>" <?= ($data_agama['agama'] == $tampil_dosen['agama'])? "selected": "" ?>> 
+
+                              <?= $data_agama['agama']?>
+
+                            </option>
+
+                            <?php                     
+                          }
+                          ?>      
+                        </select>
+                      </div>
+
+
+                      <div class="mb-3">
+                        <label>Alamat</label>
+                        <textarea class="form-control" name="alamat"><?= $tampil_dosen['alamat']; ?></textarea>
+                      </div>
+
+                    </div>
+
+                  </div>
+
+
+                </div>
+              </div>
+              <div class="tab-pane" id="tabs-profile-7">
+                <div>
+
+                 <!--  <div class="row">
+                    <div class="col-lg-6">
+
+                      <div class="mb-3">
+                        <label>No KK</label>
+                        <input type="text" minlength="16" maxlength="16" name="no_kk" value="<?= $orgtua['no_kk']; ?>" class="form-control">
+                      </div>
+
+                      <div class="mb-3">
+                        <label>Nama Ayah</label>
+                        <input type="text" name="nama_ayah" value="<?= $orgtua['nama_ayah']; ?>" class="form-control">
+                      </div>
+
+                      <div class="mb-3">
+                        <label>Tempat lahir ayah</label>
+                        <input type="text" name="tmp_lhr_ayah" value="<?= $orgtua['tmp_lhr_ayah']; ?>" class="form-control">
+                      </div>
+
+                      <div class="mb-3">
+                        <label>Tanggal lahir ayah</label>
+                        <input type="date" name="tgl_lhr_ayah" value="<?= $orgtua['tgl_lhr_ayah']; ?>" class="form-control">
+                      </div>
+
+                      <div class="mb-3">
+                        <label>Pekerjaan Ayah</label>
+                        <input type="text" name="pekerjaan_ayah" value="<?= $orgtua['pekerjaan_ayah']; ?>" class="form-control">
+                      </div>
+
+                      <div class="mb-3">
+                        <label>Penghasilan Ayah</label>
+                        <input type="text" name="penghasilan_ayah" value="<?= $orgtua['penghasilan_ayah']; ?>" class="form-control">
+                      </div>
+
+                      <div class="mb-3">
+                        <label>Pendidikan Akhir Ayah</label>
+                        <input type="text" name="pend_ayah" value="<?= $orgtua['pend_ayah']; ?>" class="form-control">
+                      </div>
+
+
+                    </div>
+
+                    <div class="col-lg-6">
+
+                     <div class="mb-3">
+                      <label>Nama Ibu</label>
+                      <input type="text" name="nama_ibu" value="<?= $orgtua['nama_ibu']; ?>" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                      <label>Tempat Lahir Ibu</label>
+                      <input type="text" name="tmp_lhr_ibu" value="<?= $orgtua['tmp_lhr_ibu']; ?>" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                      <label>Tanggal Lahir ibu</label>
+                      <input type="date" name="tgl_lhr_ibu" value="<?= $orgtua['tgl_lhr_ibu']; ?>" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                      <label>Pekerjaan Ibu</label>
+                      <input type="text" name="pekerjaan_ibu" value="<?= $orgtua['pekerjaan_ibu']; ?>" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                      <label>Penghasilan Ibu</label>
+                      <input type="text" name="penghasilan_ibu" value="<?= $orgtua['penghasilan_ibu']; ?>" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                      <label>Pendidikan Akhir Ibu</label>
+                      <input type="text" name="pend_ibu" value="<?= $orgtua['pend_ibu']; ?>" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                      <label>Alamat Orang tua</label>
+                      <textarea class="form-control" name="alamat_org_tua"><?= $orgtua['alamat_org_tua']; ?></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                      <label>No Telp Orang Tua</label>
+                      <input type="text" name="no_telp_orgtua" value="<?= $orgtua['no_telp_orgtua']; ?>" class="form-control">
+                    </div>
+
+                  </div> -->
+
+
+                </div>
+
+              </div>
+            </div>
+            <div class="tab-pane" id="tabs-settings-7">
+              <div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </form>
+
+
+</div>
+</div>
+</div>
+
+</div>
+
+
+
+<!-- modal ubah foto -->
+<form action="" method="post" enctype="multipart/form-data">
+  <div class="modal modal-blur fade" id="ubahfotodosen" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-status bg-secondary"></div>
+        <div class="modal-body text-center py-4">
+          <h3>Ubah Foto</h3>
+          <div class="mb-3">
+            <input type="file" name="foto_mhs" accept="image/*" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="w-100">
+            <div class="row">
+
+              <div class="col">
+                <input type="submit" name="ubahfotomhs" class="btn btn-info w-100" value="Ubah">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+<!--  -->
+
+<!-- modal ubah pass -->
+<form action="" method="post" enctype="multipart/form-data">
+  <div class="modal modal-blur fade" id="ubahpassdosen" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-status bg-secondary"></div>
+        <div class="modal-body text-center py-4">
+          <h3>Ubah Password</h3>
+          <div class="mb-3">
+            <input type="password" name="password" placeholder="Password baru" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <input type="password" name="password2" placeholder="Konfirmasi Password baru" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="w-100">
+            <div class="row">
+
+              <div class="col">
+                <input type="submit" name="ubahpass" class="btn btn-info w-100" value="Ubah">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+<!--  -->
 
 
 <?php } ?>
