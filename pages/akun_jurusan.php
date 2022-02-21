@@ -112,107 +112,105 @@ if (isset($_GET['aksi'])=='hapus') {
         <div class="container-xl">
           <div class="row row-cards">
 
-            <div class="page-body">
-              <div class="container-xl">
 
-                <div class="card">
-                  <div class="card-body">
-                    <a class="btn" data-bs-toggle="offcanvas" href="#offcanvasStart" role="button" aria-controls="offcanvasStart">
-                      Tambah Data
-                    </a>
-                  </div>
+            <div class="col-12">
+              <div class="card">
+               <div class="card">
+                <div class="card-body">
+                  <a class="btn" data-bs-toggle="offcanvas" href="#offcanvasStart" role="button" aria-controls="offcanvasStart">
+                    Tambah Data
+                  </a>
                 </div>
-
-                <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasStart" aria-labelledby="offcanvasStartLabel">
-                  <form action="" method="post">
-                    <div class="offcanvas-header">
-                      <h2 class="offcanvas-title" id="offcanvasStartLabel">Tambah Akun Jurusan/Prodi</h2>
-                      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                    </div>
-                    <div class="offcanvas-body">
-                     <div>
-                      <div class="mb-3">
-                        <label>Username</label> 
-                        <input type="text" name="username" placeholder="Username" class="form-control" required="require">
-                      </div>
-                      <div class="mb-3">
-                        <label>Password</label> 
-                        <input type="text" name="password" placeholder="Password" class="form-control" required="require">
-                      </div>
-                      <div class="mb-3">
-                        <label>Jurusan / Prodi</label> 
-                        <input type="text" name="kode_prodi" class="form-control" list="prodi" autocomplete="off">
-                        <datalist id="prodi">
-                          <?php 
-                          $data_prodi=mysqli_query($koneksi,"SELECT * FROM prodi");
-                          while ($t_prodi=mysqli_fetch_array($data_prodi)) {
-                           ?>
-                           <option value="<?= $t_prodi['kode_prodi']; ?>"><?= $t_prodi['nama_prodi']; ?></option>
-                         <?php } ?>
-                       </datalist>
-                     </div>
-                   </div>
-                   <div class="mt-3">
-                    <button class="btn" type="submit" name="tambah">
-                      Simpan
-                    </button>
-                    <button class="btn" type="button" data-bs-dismiss="offcanvas">
-                      Tutup
-                    </button>
-                  </div>
-                </div>
-              </form>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="col-12">
-          <div class="card">
-            <div class="table-responsive">
-              <!-- tampil data -->
-              <table class="table table-vcenter card-table">
-                <thead>
-                  <th>NO</th>
-                  <th>Username</th>
-                  <th>Password (Enkripsi)</th> 
-                  <th>Jurusan / Prodi</th>
-                  <th>Opsi</th>
-                </thead>
-                <tbody>
-                  <?php 
-                  $no=1;
-                  $user=mysqli_query($koneksi,"SELECT * FROM user
-                    INNER JOIN prodi ON user.kode_prodi=prodi.kode_prodi WHERE level='Jurusan/Prodi'");
-                  while ($t_user=mysqli_fetch_array($user)) {
-                    ?>
-                    <tr>
-                      <td><?= $no++ ?>.</td>
-                      <td><?= $t_user['username']; ?></td>
-                      <td><?= $t_user['password']; ?></td>
-                      <td>
-                        <?= $t_user['nama_prodi']; ?>
-                      </td>
-                      <td>
-                        <a onclick="return confirm('Hapus data user ini ?')" href="akun_jurusan?aksi=hapus&id_user=<?= $t_user['id_user']; ?>" class="btn btn-danger">Hapus</a>
-                      </td>
-                    </tr>
-                  <?php } ?>
-                </tbody>
-              </table>
-              <!-- ------------ -->
+              </div>
+              <div class="table-responsive">
+                <!-- tampil data -->
+                <table class="table table-vcenter card-table">
+                  <thead>
+                    <th>NO</th>
+                    <th>Username</th>
+                    <th>Password (Enkripsi)</th> 
+                    <th>Jurusan / Prodi</th>
+                    <th>Opsi</th>
+                  </thead>
+                  <tbody>
+                    <?php 
+                    $no=1;
+                    $user=mysqli_query($koneksi,"SELECT * FROM user
+                      INNER JOIN prodi ON user.kode_prodi=prodi.kode_prodi WHERE level='Jurusan/Prodi'");
+                    while ($t_user=mysqli_fetch_array($user)) {
+                      ?>
+                      <tr>
+                        <td><?= $no++ ?>.</td>
+                        <td><?= $t_user['username']; ?></td>
+                        <td><?= $t_user['password']; ?></td>
+                        <td>
+                          <?= $t_user['nama_prodi']; ?>
+                        </td>
+                        <td>
+                          <a onclick="return confirm('Hapus data user ini ?')" href="akun_jurusan?aksi=hapus&id_user=<?= $t_user['id_user']; ?>">
+                            <!-- Download SVG icon from http://tabler-icons.io/i/trash -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="4" y1="7" x2="20" y2="7" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
+                          </a>
+                        </td>
+                      </tr>
+                    <?php } ?>
+                  </tbody>
+                </table>
+                <!-- ------------ -->
+              </div>
             </div>
           </div>
+
+
         </div>
-
-
       </div>
     </div>
+    <?php 
+    require_once"../template/footer.php";
+    ?>
   </div>
-  <?php 
-  require_once"../template/footer.php";
-  ?>
 </div>
+
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasStart" aria-labelledby="offcanvasStartLabel">
+  <form action="" method="post">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title" id="offcanvasStartLabel">Tambah Akun Jurusan/Prodi</h2>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+     <div>
+      <div class="mb-3">
+        <label>Username</label> 
+        <input type="text" name="username" placeholder="Username" class="form-control" required="require">
+      </div>
+      <div class="mb-3">
+        <label>Password</label> 
+        <input type="text" name="password" placeholder="Password" class="form-control" required="require">
+      </div>
+      <div class="mb-3">
+        <label>Jurusan / Prodi</label> 
+        <input type="text" name="kode_prodi" class="form-control" list="prodi" autocomplete="off">
+        <datalist id="prodi">
+          <?php 
+          $data_prodi=mysqli_query($koneksi,"SELECT * FROM prodi");
+          while ($t_prodi=mysqli_fetch_array($data_prodi)) {
+           ?>
+           <option value="<?= $t_prodi['kode_prodi']; ?>"><?= $t_prodi['nama_prodi']; ?></option>
+         <?php } ?>
+       </datalist>
+     </div>
+   </div>
+   <div class="mt-3">
+    <button class="btn" type="submit" name="tambah">
+      Simpan
+    </button>
+    <button class="btn" type="button" data-bs-dismiss="offcanvas">
+      Tutup
+    </button>
+  </div>
+</div>
+</form>
 </div>
 <!-- Libs JS -->
 <!-- Tabler Core -->

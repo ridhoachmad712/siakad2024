@@ -22,7 +22,6 @@ $prodi=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM prodi WHERE kode_
 $fakultas=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM fakultas_has_jurusan WHERE kode_prodi='$kode_prodi'"));
 $kode_fakultas=$fakultas['kode_fakultas'];
 // 
-
 if (!isset($_SESSION["login"]) ) {
   header("location: login");
 }else{
@@ -31,7 +30,6 @@ if (!isset($_SESSION["login"]) ) {
     header("location: login");
   }
 }
-// --------------------------------------------------
 // pengaturan aplikasi 
 $pengaturan=mysqli_query($koneksi,"SELECT * FROM pengaturan WHERE id_pengaturan='1'");
 $r_pengaturan=mysqli_fetch_array($pengaturan);
@@ -51,16 +49,46 @@ if (isset($_GET['aksi'])=='hapus') {
 if (isset($_POST['filter'])) {
  $id_thn_akademik=mysqli_real_escape_string($koneksi, $_POST['id_thn_akademik']);
 }
+?>
+<!-- batas -->
+<?php 
+$cek_data=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM krs_mhs WHERE nim_npm='$username' AND kode_prodi='$kode_prodi' AND id_thn_akademik='$id_thn_akademik'"));
+if ($cek_data > 0) {
+ ?>
+ <?php 
+ $t_sks = mysqli_query($koneksi,"SELECT * FROM krs_mhs INNER JOIN 
+  jadwal_mengajar ON krs_mhs.id_jadwal=jadwal_mengajar.id_jadwal
+  LEFT JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul WHERE nim_npm='$username' AND krs_mhs.kode_prodi='$kode_prodi' AND krs_mhs.id_thn_akademik='$id_thn_akademik'");
+ while ($pilihan=mysqli_fetch_array($t_sks)) {
+  $jum_sks [] = $pilihan['sks'];
+}
+$hasil_sks = array_sum($jum_sks);
+?>
+<?php }else{
+  $hasil_sks=0;
+} 
+?>
+<!--  -->
+<?php 
+$sks_diambil=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM pengaturan_sks_mhs WHERE id_thn_akademik='$id_thn_akademik' AND nim_npm='$username'"));
+$sks_diambil['sks'];
+?>
+<!--  -->
+<?php 
+$sisa_sks=$sks_diambil['sks']-$hasil_sks;
+?>
+<!--  -->
+<?php 
 if (isset($_POST['simpan'])) {
   $id_jadwal=$_POST['pilih'];
   $jumlah_dipilih = count($id_jadwal);
   for($x=0;$x<$jumlah_dipilih;$x++){
     $sks=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar 
       INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul WHERE id_jadwal='$id_jadwal[$x]'"));
-    $sks_diambil [] =$sks['sks'];
+    $sksdiambil [] =$sks['sks'];
   }
-  $hasil_sks = array_sum($sks_diambil);
-  if ($hasil_sks > 9) {
+  $hasil_sks = array_sum($sksdiambil);
+  if ($hasil_sks > $sisa_sks) {
     echo "<script>window.alert('Gagal !!! Jumlah Sks yang diambil melebihi batas Maximum Sks anda, kurangi mata kuliah yang ingin diambil')</script>";
   }else{
     for($j=0;$j<$jumlah_dipilih;$j++){
@@ -180,48 +208,46 @@ if (isset($_POST['simpan'])) {
                         <th>Dosen Pengajar</th>
                       </tr>
                     </thead>
-                    <tbody>
-                      <?php if(isset($_GET['qwe'])) { 
-                        $no=1;
-                        $id_thn_akademik=mysqli_real_escape_string($koneksi, $_GET['qwe']);
-                        $jadwal=mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar
-                          INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
-                          INNER JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
-                          INNER JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
-                          INNER JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE id_thn_akademik='$id_thn_akademik' AND kode_prodi='$kode_prodi' ORDER BY mata_kuliah.semester ASC");
-                        while ($t_jadwal=mysqli_fetch_array($jadwal)) {
-                          $id_jadwal=$t_jadwal['id_jadwal'];
+                    <?php if(isset($_GET['qwe'])) { 
+                      $no=1;
+                      $id_thn_akademik=mysqli_real_escape_string($koneksi, $_GET['qwe']);
+                      $jadwal=mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar
+                        INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
+                        INNER JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
+                        INNER JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
+                        INNER JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE id_thn_akademik='$id_thn_akademik' AND kode_prodi='$kode_prodi' ORDER BY mata_kuliah.semester ASC");
+                      while ($t_jadwal=mysqli_fetch_array($jadwal)) {
+                        $id_jadwal=$t_jadwal['id_jadwal'];
+                        ?>
+
+                        <?php 
+                        $cek_data=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM krs_mhs WHERE nim_npm='$username' AND id_jadwal='$id_jadwal'"));
+                        if ($cek_data > 0) {
                           ?>
 
-                          <?php 
-                          $cek_data=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM krs_mhs WHERE nim_npm='$username' AND id_jadwal='$id_jadwal'"));
-                          if ($cek_data > 0) {
-                            ?>
+                        <?php }else{ ?>
 
-                          <?php }else{ ?>
-
-                            <tr>
-                              <td style="text-align: center;">
-                                <input type="checkbox" name="pilih[]" value="<?= $id_jadwal; ?>">
-                              </td>
-                              <td><?= $no++; ?>.</td>
-                              <td><?= $t_jadwal['kode_mk']; ?></td>
-                              <td><?= $t_jadwal['nama_matkul']; ?></td>
-                              <td><?= $t_jadwal['sks']; ?></td>
-                              <td><?= $t_jadwal['nama_ruangan']; ?> lantai <?= $t_jadwal['lantai']; ?></td>
-                              <td><?= $t_jadwal['semester']; ?></td>
-                              <td><?= $t_jadwal['nama_hari']; ?> - <?= $t_jadwal['mulai_jam']; ?> - <?= $t_jadwal['sampai_jam']; ?></td>
-                              <td><?= $t_jadwal['nama_dosen']; ?>
+                          <tr>
+                            <td style="text-align: center;">
+                              <input type="checkbox" name="pilih[]" value="<?= $id_jadwal; ?>">
                             </td>
-                          </tr> 
-                        <?php } ?>
-                      <?php }} ?>
-                    </tbody>
+                            <td><?= $no++; ?>.</td>
+                            <td><?= $t_jadwal['kode_mk']; ?></td>
+                            <td><?= $t_jadwal['nama_matkul']; ?></td>
+                            <td><?= $t_jadwal['sks']; ?></td>
+                            <td><?= $t_jadwal['nama_ruangan']; ?> lantai <?= $t_jadwal['lantai']; ?></td>
+                            <td><?= $t_jadwal['semester']; ?></td>
+                            <td><?= $t_jadwal['nama_hari']; ?> - <?= $t_jadwal['mulai_jam']; ?> - <?= $t_jadwal['sampai_jam']; ?></td>
+                            <td><?= $t_jadwal['nama_dosen']; ?>
+                          </td>
+                        </tr> 
+                      <?php } ?>
+                    <?php }} ?>
                   </table>
                 </form>
 
 
-               
+
 
                 <!-- ------------ -->
               </div>

@@ -52,7 +52,8 @@ if(isset($_POST["query"]))
 					?>
 
 					<?php 
-					$cek_data=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM prodi_has_matkul WHERE kode_matkul='$kode_matkul'"));
+					$cek_data=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM prodi_has_matkul
+						INNER JOIN mata_kuliah ON prodi_has_matkul.kode_matkul=mata_kuliah.kode_matkul WHERE prodi_has_matkul.kode_matkul='$kode_matkul' AND mata_kuliah.id_jenis_mk!='2'"));
 					if ($cek_data > 0) {
 
 					}else{

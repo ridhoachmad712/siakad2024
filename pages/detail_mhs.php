@@ -145,7 +145,7 @@ function tgl_indo($tanggal){
           </div>
         </div>
       </div>
-
+            
 
       <div class="page-body">
         <div class="container-xl">
@@ -154,12 +154,6 @@ function tgl_indo($tanggal){
               <a href="mhs" class="btn btn-secondary">Kembali</a>
             </div>
           </div>
-        </div>
-      </div>
-      
-
-      <div class="page-body">
-        <div class="container-xl">
           <div class="row row-cards">
             <div class="col-lg-12">
               <div class="card">
@@ -184,7 +178,7 @@ function tgl_indo($tanggal){
                           <tr>
                             <td>Nim / Npm</td>
                             <td>: <?= $row_mhs['nim_npm']; ?></td>
-                            <td rowspan="3">
+                            <td rowspan="4">
                               <?php 
                               if ($foto_mhs=='') {
                                 ?>

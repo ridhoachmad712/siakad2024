@@ -1,64 +1,76 @@
 <?php 
 session_start();
 include"../../config/koneksi.php";
+$pengaturan=mysqli_query($koneksi,"SELECT * FROM pengaturan WHERE id_pengaturan='1'");
+$r_pengaturan=mysqli_fetch_array($pengaturan);
 ?>
 <!DOCTYPE html>
 <html>
 <head>
+	<?php 
+	error_reporting(0);
+	include "printer.css"; ?>
 	<title>Mata Kuliah</title>
 	<style type="text/css">
-		@page{
-			size: A4;
-		}
-		body{
-			width: 21cm;
-			height: 29.7cm;
-			margin: auto;
-			font-family: Times New Rowman;
-		}
-		table,tr,td{
-			border-collapse: collapse;
-			border: 1px solid black;
-			padding: 5pt;
+		.style4 {font-size: 12; }
+		.style7 { font-size: 12;
+			color: #265180;
+			font-family: Georgia, "Times New Roman", Times, serif;
 		}
 	</style>
 </head>
 <body>
-	<center>
-		<p style="font-size: 14pt;">Data Mata Kuliah</p>
-	</center>
-
-	<table style="width: 100%;">
+	<table class="basic"  border="0" align="center" cellpadding="0" cellspacing="0">
 		<tr>
-			<td>
-				<b>No.</b>
-			</td>
-			<td>
-				<b>Kode Mata Kuliah</b>
-			</td>
-			<td>
-				<b>Nama Mata Kuliah</b>
-			</td>
-			<td style="text-align: center;">
-				<b>Sks</b>
-			</td>
+			<td width="65" rowspan="6"><img style="width: 70px;" src="../../img/<?= $r_pengaturan['logo_aplikasi']; ?>"></td>
+			<td width="550" align="center">&nbsp;</td>
 		</tr>
-		<?php 
-		$no=1;
-		$matkul=mysqli_query($koneksi,"SELECT * FROM mata_kuliah ORDER BY nama_matkul ASC");
-		while ($r_matkul=mysqli_fetch_array($matkul)) {
-			?>
-			<tr>
-				<td><?= $no++; ?>.</td>
-				<td><?= $r_matkul['kode_matkul']; ?></td>
-				<td><?= $r_matkul['nama_matkul']; ?></td>
-				<td style="text-align: center;"><?= $r_matkul['sks']; ?></td>
-			</tr>
-		<?php } ?>
+		<tr>
+			<td align="center" class=fs><strong style="text-transform: uppercase;"><?= $r_pengaturan['nama_kampus']; ?></strong></td>
+		</tr>
+		<tr>
+			<td align="center"><p><?= $r_pengaturan['alamat']; ?> <br />Email: <?= $r_pengaturan['email']; ?>, Tlp./Wa: <?= $r_pengaturan['no_telp']; ?></p></td>
+		</tr>
 	</table>
+	<hr>
+	<table class="basic" width="750" border="0" align="center" cellpadding="0" cellspacing="0">
+		<tr>
+			<td align="center">
+				<h2>Data Mata Kuliah</h2></td>
+			</tr>
+		</table>
 
-	<script type="text/javascript">
-		window.print();
-	</script>
-</body>
-</html>
+		<table class="table_2">
+			<tr>
+				<td>
+					<b>No.</b>
+				</td>
+				<td>
+					<b>Kode Mata Kuliah</b>
+				</td>
+				<td>
+					<b>Nama Mata Kuliah</b>
+				</td>
+				<td style="text-align: center;">
+					<b>Sks</b>
+				</td>
+			</tr>
+			<?php 
+			$no=1;
+			$matkul=mysqli_query($koneksi,"SELECT * FROM mata_kuliah ORDER BY nama_matkul ASC");
+			while ($r_matkul=mysqli_fetch_array($matkul)) {
+				?>
+				<tr>
+					<td><?= $no++; ?>.</td>
+					<td><?= $r_matkul['kode_matkul']; ?></td>
+					<td><?= $r_matkul['nama_matkul']; ?></td>
+					<td style="text-align: center;"><?= $r_matkul['sks']; ?></td>
+				</tr>
+			<?php } ?>
+		</table>
+
+		<script type="text/javascript">
+			window.print();
+		</script>
+	</body>
+	</html>

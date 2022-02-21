@@ -276,6 +276,7 @@ function tgl_indo($tanggal){
                       <th>No</th>
                       <th>Kode Mk</th>
                       <th>Nama Mata Kuliah</th>
+                      <th>Jumlah Mhs</th>
                       <th>sks</th>
                       <th>Ruang</th>
                       <th>Semester</th>
@@ -320,79 +321,95 @@ function tgl_indo($tanggal){
                         <td><?= $no++; ?>.</td>
                         <td><?= $t_jadwal['kode_mk']; ?></td>
                         <td><?= $t_jadwal['nama_matkul']; ?></td>
-                        <td><?= $t_jadwal['sks']; ?></td>
-                        <td><?= $t_jadwal['nama_ruangan']; ?> lantai <?= $t_jadwal['lantai']; ?></td>
-                        <td><?= $t_jadwal['semester']; ?></td>
-                        <td><?= $t_jadwal['nama_hari']; ?> - <?= $t_jadwal['mulai_jam']; ?> - <?= $t_jadwal['sampai_jam']; ?></td>
-                        <td><?= $t_jadwal['nama_dosen']; ?>
-                      </td>
-                    </tr> 
-                  <?php }}elseif(isset($_GET['qwe'])) { 
-                    $no=1;
-                    $id_thn_akademik=mysqli_real_escape_string($koneksi, $_GET['qwe']);
-                    $jadwal=mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar
-                      INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
-                      INNER JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
-                      INNER JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
-                      INNER JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE id_thn_akademik='$id_thn_akademik' AND jadwal_mengajar.nip='$username' ORDER BY mata_kuliah.semester ASC");
-                    while ($t_jadwal=mysqli_fetch_array($jadwal)) {
-                      $id_jadwal=$t_jadwal['id_jadwal'];
-                      ?>
-
-                      <tr>
                         <td>
-                          <a href="get_input_nilai?qwe=<?= $id_jadwal; ?>" class="btn btn-info">Input Nilai</a>
-                        </td>
-                        <td><?= $no++; ?>.</td>
-                        <td><?= $t_jadwal['kode_mk']; ?></td>
-                        <td><?= $t_jadwal['nama_matkul']; ?></td>
-                        <td><?= $t_jadwal['sks']; ?></td>
-                        <td><?= $t_jadwal['nama_ruangan']; ?> lantai <?= $t_jadwal['lantai']; ?></td>
-                        <td><?= $t_jadwal['semester']; ?></td>
-                        <td><?= $t_jadwal['nama_hari']; ?> - <?= $t_jadwal['mulai_jam']; ?> - <?= $t_jadwal['sampai_jam']; ?></td>
-                        <td><?= $t_jadwal['nama_dosen']; ?>
+                         <span class="btn btn-yellow">
+                          <?php 
+                          $jml_mhs=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM khs_mhs WHERE id_jadwal='$id_jadwal'"));
+                          echo $jml_mhs;
+                          ?>
+                        </span>
                       </td>
-                    </tr> 
-                  <?php }} ?>
+                      <td><?= $t_jadwal['sks']; ?></td>
+                      <td><?= $t_jadwal['nama_ruangan']; ?> lantai <?= $t_jadwal['lantai']; ?></td>
+                      <td><?= $t_jadwal['semester']; ?></td>
+                      <td><?= $t_jadwal['nama_hari']; ?> - <?= $t_jadwal['mulai_jam']; ?> - <?= $t_jadwal['sampai_jam']; ?></td>
+                      <td><?= $t_jadwal['nama_dosen']; ?>
+                    </td>
+                  </tr> 
+                <?php }}elseif(isset($_GET['qwe'])) { 
+                  $no=1;
+                  $id_thn_akademik=mysqli_real_escape_string($koneksi, $_GET['qwe']);
+                  $jadwal=mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar
+                    INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
+                    INNER JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
+                    INNER JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
+                    INNER JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE id_thn_akademik='$id_thn_akademik' AND jadwal_mengajar.nip='$username' ORDER BY mata_kuliah.semester ASC");
+                  while ($t_jadwal=mysqli_fetch_array($jadwal)) {
+                    $id_jadwal=$t_jadwal['id_jadwal'];
+                    ?>
+
+                    <tr>
+                      <td>
+                        <a href="get_input_nilai?qwe=<?= $id_jadwal; ?>" class="btn btn-info">Input Nilai</a>
+                      </td>
+                      <td><?= $no++; ?>.</td>
+                      <td><?= $t_jadwal['kode_mk']; ?></td>
+                      <td><?= $t_jadwal['nama_matkul']; ?></td>
+                      <td>
+                       <span class="btn btn-yellow">
+                        <?php 
+                        $jml_mhs=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM khs_mhs WHERE id_jadwal='$id_jadwal'"));
+                        echo $jml_mhs;
+                        ?>
+                      </span>
+                    </td>
+                    <td><?= $t_jadwal['sks']; ?></td>
+                    <td><?= $t_jadwal['nama_ruangan']; ?> lantai <?= $t_jadwal['lantai']; ?></td>
+                    <td><?= $t_jadwal['semester']; ?></td>
+                    <td><?= $t_jadwal['nama_hari']; ?> - <?= $t_jadwal['mulai_jam']; ?> - <?= $t_jadwal['sampai_jam']; ?></td>
+                    <td><?= $t_jadwal['nama_dosen']; ?>
+                  </td>
+                </tr> 
+              <?php }} ?>
+            </table>
+
+
+            <?php if (isset($_POST['filetr']) OR (isset($_GET['qwe']))) {?>
+              <div class="card-body">
+               <?php 
+               $cek_data=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar WHERE id_thn_akademik='$id_thn_akademik' AND kode_prodi='$kode_prodi' "));
+               if ($cek_data > 0) {
+                 ?>
+                 <table>
+                  <tr>
+                    <td>Total SKS</td>
+                    <th>: <?php 
+                    $t_sks = mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul WHERE kode_prodi='$kode_prodi' AND id_thn_akademik='$id_thn_akademik'");
+                    while ($pilihan=mysqli_fetch_array($t_sks)) {
+                      $sks_pilihan [] = $pilihan['sks'];
+                    }
+                    $hasil_sks = array_sum($sks_pilihan);
+                    echo $hasil_sks;
+                    ?></th>
+                  </tr>
                 </table>
-
-
-                <?php if (isset($_POST['filetr']) OR (isset($_GET['qwe']))) {?>
-                  <div class="card-body">
-                   <?php 
-                   $cek_data=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar WHERE id_thn_akademik='$id_thn_akademik' AND kode_prodi='$kode_prodi' "));
-                   if ($cek_data > 0) {
-                     ?>
-                     <table>
-                      <tr>
-                        <td>Total SKS</td>
-                        <th>: <?php 
-                        $t_sks = mysqli_query($koneksi,"SELECT * FROM jadwal_mengajar INNER JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul WHERE kode_prodi='$kode_prodi' AND id_thn_akademik='$id_thn_akademik'");
-                        while ($pilihan=mysqli_fetch_array($t_sks)) {
-                          $sks_pilihan [] = $pilihan['sks'];
-                        }
-                        $hasil_sks = array_sum($sks_pilihan);
-                        echo $hasil_sks;
-                        ?></th>
-                      </tr>
-                    </table>
-                  <?php } ?>
-                </div>
               <?php } ?>
-
-
-              <!-- ------------ -->
             </div>
-          </div>
+          <?php } ?>
+
+
+          <!-- ------------ -->
         </div>
-
-
       </div>
     </div>
+
+
   </div>
-  <?php 
-  require_once"../template/footer.php";
-  ?>
+</div>
+</div>
+<?php 
+require_once"../template/footer.php";
+?>
 </div>
 </div>
 

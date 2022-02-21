@@ -43,6 +43,7 @@ if ($level=='mhs') {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
   <title><?= $r_pengaturan['nama_aplikasi']; ?></title>
+  <link rel="shortcut icon" href="../img/<?= $r_pengaturan['logo_aplikasi']; ?>" />
   <!-- CSS files -->
   <link href="./dist/css/tabler.min.css" rel="stylesheet"/>
   <link href="./dist/css/tabler-flags.min.css" rel="stylesheet"/>
@@ -250,7 +251,6 @@ if ($level=='mhs') {
      <?php 
      if (isset($_POST['filter'])) {
       ?>
-
       <table>
         <tr>
           <td>Total SKS yang diambil</td>
@@ -274,10 +274,37 @@ if ($level=='mhs') {
       </tr>
       <tr>
         <td>Indeks Prestasi Semester</td>
-        <td>: </td>
-      </tr>
-    </table>
+        <th>: 
+          <?php 
+          $cek_data=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM khs_mhs WHERE nim_npm='$username' AND kode_prodi='$kode_prodi' AND id_thn_akademik='$id_thn_akademik'"));
+          if ($cek_data > 0) {
 
+            $ipk=mysqli_query($koneksi,"SELECT * FROM khs_mhs INNER JOIN jadwal_mengajar ON khs_mhs.id_jadwal=jadwal_mengajar.id_jadwal
+              LEFT JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul WHERE nim_npm='$username' AND khs_mhs.kode_prodi='$kode_prodi' AND khs_mhs.id_thn_akademik='$id_thn_akademik'");
+            while ($row_ipk=mysqli_fetch_array($ipk)) {
+              ?>
+              <?php 
+              $sks=$row_ipk['sks'];
+              $bobot=$row_ipk['bobot'];
+              if ($bobot=="-") {
+                $bobot=0;
+              }
+              ?>
+              <?php 
+              $mutu [] =$sks*$bobot;
+              $tsks [] =$sks;
+              ?>
+            <?php } ?>
+            <?php 
+            $hasil_sks=array_sum($tsks);
+            $hasil_mutu=array_sum($mutu);
+            $ip=$hasil_mutu/$hasil_sks;
+            echo number_format($ip,2,',','.');
+            ?>
+          </th>
+        </tr>
+      <?php } ?>
+    </table>
   <?php } ?>
 </div>
 <!-- ------------ -->

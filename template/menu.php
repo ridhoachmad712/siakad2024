@@ -72,7 +72,7 @@
     </span>
   </a>
   <div class="dropdown-menu">
-    <a class="dropdown-item" href="./activity.html" >
+    <a class="dropdown-item" href="akun_admin">
       Admin
     </a>
     <a class="dropdown-item" href="akun_jurusan">
@@ -81,7 +81,7 @@
     <a class="dropdown-item" href="akun_dosen">
       Dosen
     </a>
-    <a class="dropdown-item" href="./search-results.html" >
+    <a class="dropdown-item" href="akun_mhs">
       Mahasiswa
     </a>
   </div>
@@ -200,68 +200,37 @@
   </a>
 </li>
 
-<li class="nav-item">
-  <a class="nav-link" href="buat_jadwal" >
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle" href="#navbar-extra" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false" >
     <span class="nav-link-icon d-md-none d-lg-inline-block">
-      <!-- Download SVG icon from http://tabler-icons.io/i/calendar-event -->
-      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><rect x="4" y="5" width="16" height="16" rx="2" /><line x1="16" y1="3" x2="16" y2="7" /><line x1="8" y1="3" x2="8" y2="7" /><line x1="4" y1="11" x2="20" y2="11" /><rect x="8" y="15" width="2" height="2" /></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><ellipse cx="12" cy="6" rx="8" ry="3"></ellipse><path d="M4 6v6a8 3 0 0 0 16 0v-6" /><path d="M4 12v6a8 3 0 0 0 16 0v-6" /></svg>
     </span>
     <span class="nav-link-title">
-      Penjadwal Kuliah
+      Akademik
     </span>
   </a>
-</li>
-
-
-<li class="nav-item">
-  <a class="nav-link" href="krs" >
-    <span class="nav-link-icon d-md-none d-lg-inline-block">
-      <!-- Download SVG icon from http://tabler-icons.io/i/columns -->
-      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="4" y1="6" x2="9.5" y2="6" /><line x1="4" y1="10" x2="9.5" y2="10" /><line x1="4" y1="14" x2="9.5" y2="14" /><line x1="4" y1="18" x2="9.5" y2="18" /><line x1="14.5" y1="6" x2="20" y2="6" /><line x1="14.5" y1="10" x2="20" y2="10" /><line x1="14.5" y1="14" x2="20" y2="14" /><line x1="14.5" y1="18" x2="20" y2="18" /></svg>
-    </span>
-    <span class="nav-link-title">
-      Kartu Rencana Studi
-    </span>
-  </a>
-</li>
-
-<li class="nav-item">
-  <a class="nav-link" href="khs" >
-    <span class="nav-link-icon d-md-none d-lg-inline-block">
-     <!-- Download SVG icon from http://tabler-icons.io/i/notebook -->
-     <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18" /><line x1="13" y1="8" x2="15" y2="8" /><line x1="13" y1="12" x2="15" y2="12" /></svg>
-   </span>
-   <span class="nav-link-title">
+  <div class="dropdown-menu">
+    <a class="dropdown-item" href="buat_jadwal" >
+      Penjadwalan Kuliah
+    </a>
+    <a class="dropdown-item" href="sks_mhs" >
+      Pengaturan SKS Mahasiswa
+    </a>
+    <a class="dropdown-item" href="krs" >
+     Kartu Rencana Studi
+   </a>
+   <a class="dropdown-item" href="khs" >
     Kartu Hasil Studi
-  </span>
-</a>
-</li>
-
-
-<li class="nav-item">
-  <a class="nav-link" href="input_nilai" >
-    <span class="nav-link-icon d-md-none d-lg-inline-block">
-      <!-- Download SVG icon from http://tabler-icons.io/i/news -->
-      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M16 6h3a1 1 0 0 1 1 1v11a2 2 0 0 1 -4 0v-13a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1v12a3 3 0 0 0 3 3h11" /><line x1="8" y1="8" x2="12" y2="8" /><line x1="8" y1="12" x2="12" y2="12" /><line x1="8" y1="16" x2="12" y2="16" /></svg>
-    </span>
-    <span class="nav-link-title">
-      Input Nilai
-    </span>
   </a>
-</li>
-
-
-<li class="nav-item">
-  <a class="nav-link" href="transkip" >
-    <span class="nav-link-icon d-md-none d-lg-inline-block">
-      <!-- Download SVG icon from http://tabler-icons.io/i/news -->
-      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M16 6h3a1 1 0 0 1 1 1v11a2 2 0 0 1 -4 0v-13a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1v12a3 3 0 0 0 3 3h11" /><line x1="8" y1="8" x2="12" y2="8" /><line x1="8" y1="12" x2="12" y2="12" /><line x1="8" y1="16" x2="12" y2="16" /></svg>
-    </span>
-    <span class="nav-link-title">
-      Transkip Nilai
-    </span>
+  <a class="dropdown-item" href="input_nilai" >
+    Input Nilai
   </a>
+  <a class="dropdown-item" href="transkip" >
+    Transkip Nilai
+  </a>
+</div>
 </li>
+
 
 <?php }elseif ($level=='dosen') { ?>
 

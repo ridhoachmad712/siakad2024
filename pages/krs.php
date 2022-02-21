@@ -400,12 +400,31 @@ function tgl_indo($tanggal){
                           $hasil_sks = array_sum($jum_sks);
                           echo $hasil_sks;
                           ?>
-                        <?php } ?>
+                        <?php }else{
+                          echo $hasil_sks=0;
+                        } ?>
                       </th>
                     </tr>
                     <tr>
                       <td>Total SKS yang dapat diambil</td>
-                      <td>: </td>
+                      <th>: 
+                        <?php 
+                        $sks_diambil=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM pengaturan_sks_mhs WHERE id_thn_akademik='$id_thn_akademik' AND nim_npm='$username'"));
+                        echo $sks_diambil['sks'];
+                        ?>
+                      </th>
+                    </tr>
+                    <tr>
+                      <td>Sisa SKS</td>
+                      <th>: 
+                        <?php 
+                        $cek_data=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM krs_mhs WHERE nim_npm='$username' AND kode_prodi='$kode_prodi' AND id_thn_akademik='$id_thn_akademik'"));
+                        if ($cek_data > 0) {
+                          $hasil=$sks_diambil['sks']-$hasil_sks;
+                          echo $hasil;
+                        }
+                        ?>
+                      </th>
                     </tr>
                   </table>
                 <?php } ?>

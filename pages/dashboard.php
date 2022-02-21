@@ -36,6 +36,7 @@ if ($level=='mhs') {
     INNER JOIN tbl_jk ON mahasiswa.id_jk=tbl_jk.id_jk
     INNER JOIN tbl_agama ON mahasiswa.id_agama=tbl_agama.id_agama WHERE nim_npm='$username'");
   $tampil_mhs=mysqli_fetch_array($mhs);
+  $foto_mhs=$tampil_mhs['foto_mhs'];
 }
 //  org tua
 $orgtua=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM tbl_org_tua WHERE nim_npm='$username'"));
@@ -47,6 +48,7 @@ if ($level=='dosen') {
     INNER JOIN tbl_jk ON dosen.id_jk=tbl_jk.id_jk
     INNER JOIN tbl_agama ON dosen.id_agama=tbl_agama.id_agama WHERE nip='$username'");
   $tampil_dosen=mysqli_fetch_array($dosen);
+  $foto_dosen=$tampil_dosen['foto_dosen'];
 }
 
 if (isset($_POST['simpan_mhs'])) {
@@ -105,6 +107,68 @@ if (isset($_POST['simpan_dosen'])) {
   $update=mysqli_query($koneksi,"UPDATE dosen SET nama_dosen='$nama_dosen', id_jk='$id_jk', id_agama='$id_agama', alamat='$alamat', tmp_lhr_dosen='$tmp_lhr_dosen', tgl_lhr_dosen='$tgl_lhr_dosen' WHERE nip='$username'");
   echo "<script>window.alert('Data anda berhasil di simpan')
   window.location='dashboard'</script>";
+}
+
+if (isset($_POST['ubahfotomhs'])) {
+  $rand = $username;
+  $ekstensi_diperbolehkan = array('png','jpg','JPG','PNG','jpeg','JPEG');
+  $file_foto = $_FILES['file_foto']['name'];
+  $x = explode('.', $file_foto);
+  $ekstensi = strtolower(end($x));
+  $ukuran = $_FILES['file_foto']['size'];
+  $file_tmp = $_FILES['file_foto']['tmp_name']; 
+  if(in_array($ekstensi, $ekstensi_diperbolehkan) === true){
+    if($ukuran < 50044070){
+      if ($foto_mhs=="") {
+        # code...
+      }else{
+        unlink("foto_mhs/$foto_mhs");
+      } 
+      $xx_foto = $rand.'_'.$file_foto;
+      move_uploaded_file($file_tmp, 'foto_mhs/'.$rand.'_'.$file_foto);
+      $update_foto=mysqli_query($koneksi,"UPDATE mahasiswa SET foto_mhs='$xx_foto' WHERE nim_npm='$username'");
+      echo "<script>window.alert('Foto Profile anda berhasil di ubah')
+      window.location='dashboard'</script>";
+    }
+  }
+}
+
+if (isset($_POST['ubahfotodosen'])) {
+  $rand = $username;
+  $ekstensi_diperbolehkan = array('png','jpg','JPG','PNG','jpeg','JPEG');
+  $file_foto = $_FILES['file_foto']['name'];
+  $x = explode('.', $file_foto);
+  $ekstensi = strtolower(end($x));
+  $ukuran = $_FILES['file_foto']['size'];
+  $file_tmp = $_FILES['file_foto']['tmp_name']; 
+  if(in_array($ekstensi, $ekstensi_diperbolehkan) === true){
+    if($ukuran < 50044070){
+      if ($foto_dosen=="") {
+        # code...
+      }else{
+        unlink("foto_dosen/$foto_dosen");
+      } 
+      $xx_foto = $rand.'_'.$file_foto;
+      move_uploaded_file($file_tmp, 'foto_dosen/'.$rand.'_'.$file_foto);
+      $update_foto=mysqli_query($koneksi,"UPDATE dosen SET foto_dosen='$xx_foto' WHERE nip='$username'");
+      echo "<script>window.alert('Foto Profile anda berhasil di ubah')
+      window.location='dashboard'</script>";
+    }
+  }
+}
+
+if (isset($_POST['ubahpass'])) {
+  $password=$_POST['password'];
+  $password2=$_POST['password2'];
+  if ($password!==$password2) {
+    echo "<script>window.alert('Konfirmasi Password tidak sesuai !!!')
+    window.location='dashboard'</script>";
+  }else{
+   $password2=md5($_POST['password2']);
+   $update=mysqli_query($koneksi,"UPDATE user SET password='$password2' WHERE username='$username'");
+   echo "<script>window.alert('Password anda berhasil diubah !!!')
+   window.location='dashboard'</script>";
+ }
 }
 ?>
 <html lang="en">
@@ -300,7 +364,7 @@ if (isset($_POST['simpan_dosen'])) {
                            ?>
                            <span class="avatar avatar-xl mb-3 avatar-rounded" style="background-image: url(foto_mhs/avatar-blank.png)"></span>
                          <?php }else{ ?>
-                          <span class="avatar avatar-xl mb-3 avatar-rounded" style="background-image: url(foto_mhs/<?= $tampil_mhs['foto_mhs']; ?>)"></span>
+                          <img style="border-radius: 50%; width: 140px; height: 144px; overflow: hidden;" src="foto_mhs/<?= $tampil_mhs['foto_mhs']; ?>">
                         <?php } ?>
                         <h3 class="m-0 mb-1"><a href="#"><?= $tampil_mhs['nama_mhs']; ?></a></h3>
                         <div class="mt-3">
@@ -604,7 +668,7 @@ if (isset($_POST['simpan_dosen'])) {
         <div class="modal-body text-center py-4">
           <h3>Ubah Foto</h3>
           <div class="mb-3">
-            <input type="file" name="foto_mhs" accept="image/*" class="form-control" required>
+            <input type="file" name="file_foto" accept="image/*" class="form-control" required>
           </div>
         </div>
         <div class="modal-footer">
@@ -624,7 +688,7 @@ if (isset($_POST['simpan_dosen'])) {
 <!--  -->
 
 <!-- modal ubah pass -->
-<form action="" method="post" enctype="multipart/form-data">
+<form action="" method="post">
   <div class="modal modal-blur fade" id="ubahpassmhs" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
       <div class="modal-content">
@@ -1018,7 +1082,7 @@ if (isset($_POST['simpan_dosen'])) {
         <div class="modal-body text-center py-4">
           <h3>Ubah Foto</h3>
           <div class="mb-3">
-            <input type="file" name="foto_mhs" accept="image/*" class="form-control" required>
+            <input type="file" name="file_foto" accept="image/*" class="form-control" required>
           </div>
         </div>
         <div class="modal-footer">
@@ -1026,7 +1090,7 @@ if (isset($_POST['simpan_dosen'])) {
             <div class="row">
 
               <div class="col">
-                <input type="submit" name="ubahfotomhs" class="btn btn-info w-100" value="Ubah">
+                <input type="submit" name="ubahfotodosen" class="btn btn-info w-100" value="Ubah">
               </div>
             </div>
           </div>
@@ -1038,7 +1102,7 @@ if (isset($_POST['simpan_dosen'])) {
 <!--  -->
 
 <!-- modal ubah pass -->
-<form action="" method="post" enctype="multipart/form-data">
+<form action="" method="post">
   <div class="modal modal-blur fade" id="ubahpassdosen" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
       <div class="modal-content">

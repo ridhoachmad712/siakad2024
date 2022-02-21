@@ -40,225 +40,171 @@ if (isset($_GET['aksi'])=='hapus') {
 }
 
 ?>
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cetak KRS</title>
-  <link rel="shortcut icon" href="../../img/<?= $r_pengaturan['logo_aplikasi']; ?>" />
-  <style type="text/css">
-    html,body{
-      margin: auto;
-      font-family: calibri;
-      font-size: 12pt;
-    }
-    @page {
-      size: A4;
-      margin: 0px 0px 0px 0px;
-      size: landscape;
-    }
-    .container{
-      padding: 10px 10px 10px 10px;
-      background-color: white;
-      margin: auto;
-      width: 29.7cm;
-    }
-   /* table,tr,th,td{
-      padding: 5px;
-      border-collapse: collapse;
-      border: 1px solid black;
-      width: 100%;
-      }*/
+<?php 
+error_reporting(0);
+include "printer.css"; ?>
+<title>KRS <?= $tampil_mhs['nama_mhs']; ?></title>  
+<BODY onLoad="javascript:window.print()">
+
+    <style type="text/css">
+      .style4 {font-size: 12; }
+      .style7 { font-size: 12;
+        color: #265180;
+        font-family: Georgia, "Times New Roman", Times, serif;
+      }
     </style>
-    <link href="../dist/css/tabler.min.css" rel="stylesheet"/>
-    <link href="../dist/css/tabler-flags.min.css" rel="stylesheet"/>
-    <link href="../dist/css/tabler-payments.min.css" rel="stylesheet"/>
-    <link href="../dist/css/tabler-vendors.min.css" rel="stylesheet"/>
-    <link href="../dist/css/demo.min.css" rel="stylesheet"/>
-  </head>
-  <body>
-    <div class="container">
-      <center>
-        <p style="text-transform: uppercase; font-family: Times new roman;"><b><?= $r_pengaturan['nama_kampus']; ?></b></p>
-        <p style="text-transform: uppercase; font-family:  Times new roman; line-height: 0.5rem;"><b><?= $fakultas['nama_fakultas']; ?></b></p>
-        <p style="line-height: 0.5rem;"><?= $r_pengaturan['alamat']; ?></p>
-        <p style="line-height: 0.5rem;">Email: <?= $r_pengaturan['email']; ?> Telp <?= $r_pengaturan['no_telp']; ?></p>
-        <hr>
-        <p style="text-transform: uppercase;"><b>kartu rencana Studi</b></p>
-      </center>
+    <table class="basic"  border="0" align="center" cellpadding="0" cellspacing="0">
+      <tr>
+        <td width="65" rowspan="6"><img style="width: 70px;" src="../../img/<?= $r_pengaturan['logo_aplikasi']; ?>"></td>
+        <td width="550" align="center">&nbsp;</td>
+      </tr>
 
-      <!-- batas header -->
+      <tr>
+        <td align="center" class=fs><strong style="text-transform: uppercase;"><?= $r_pengaturan['nama_kampus']; ?></strong></td>
+      </tr>
+      <tr>
+        <td align="center"><p><?= $r_pengaturan['alamat']; ?> <br />Email: <?= $r_pengaturan['email']; ?>, Tlp./Wa: <?= $r_pengaturan['no_telp']; ?></p></td>
+      </tr>
+    </table>
+    <hr>
+    <table class="basic" width="750" border="0" align="center" cellpadding="0" cellspacing="0">
+      <tr>
+        <td align="center">
+          <h2>Kartu Rencana Studi</h2></td>
+        </tr>
+      </table>
+      <table class="table_1">
 
-      <table>
-        <thead>
-          <tr>
-            <td><b>Tahun/Angkatan</b></td>
-            <td style="width: 25px;"></td>
-            <td>: <?= $tampil_mhs['thn_masuk']; ?></td>
+        <tr>
+          <td><strong>Tahun/ Angkatan</strong></td>
+          <td><strong>: <?= $tampil_mhs['thn_masuk']; ?></td>
           </tr>
           <tr>
-            <td><b>NIM</b></td>
-            <td style="width: 25px;"></td>
-            <td>: <?= $tampil_mhs['nim_npm']; ?></td>
-          </tr>
-          <tr>
-            <td><b>Nama</b></td>
-            <td style="width: 25px;"></td>
-            <td>: <?= $tampil_mhs['nama_mhs']; ?></td>
-          </tr>
-          <tr>
-            <td><b>Jurusan/Program Studi</b></td>
-            <td style="width: 25px;"></td>
-            <td>: <?= $prodi['jenjang']; ?> - <?= $prodi['nama_prodi']; ?></td>
-          </tr>
-          <tr>
-            <td><b>Penasehat Akademik</b></td>
-            <td style="width: 25px;"></td>
-            <td>:  
-              <?php 
-              $pa=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM mhs_has_pa INNER JOIN dosen ON mhs_has_pa.nip=dosen.nip WHERE nim_npm='$username'"));
-              ?>
-              <?= $pa['nama_dosen']; ?></td>
+            <td><strong>NIM</strong></td>
+            <td><strong>: <?= $tampil_mhs['nim_npm']; ?></td>
             </tr>
             <tr>
-              <td><b>Tahun Akademik</b></td>
-              <td style="width: 25px;"></td>
-              <td>:
-
-
-                <?php 
-                if (isset($_GET['qwe'])) {
+              <td><strong>NAMA</strong></td>
+              <td><strong>: <?= $tampil_mhs['nama_mhs']; ?></td>
+              </tr>
+              <tr>
+                <td><strong>Jurusan/Program Studi</strong></td>
+                <td><strong>: <?= $prodi['jenjang']; ?> - <?= $prodi['nama_prodi']; ?></strong></td>
+              </tr>
+              <tr>
+                <td><strong>Penasehat Akademik</strong></td>
+                <td><strong>: 
+                 <?php 
+                 $pa=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM mhs_has_pa INNER JOIN dosen ON mhs_has_pa.nip=dosen.nip WHERE nim_npm='$username'"));
+                 ?>
+                 <?= $pa['nama_dosen']; ?>
+               </strong></td>
+             </tr>
+             <tr>
+              <td><strong>Tahun Akademik</strong></td>
+              <td>
+                <strong>: 
+                 <?php 
+                 if (isset($_GET['qwe'])) {
                   $id_thn_akademik=mysqli_real_escape_string($koneksi, $_GET['qwe']);
                   $thn_akademik=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM thn_akademik WHERE id_thn_akademik='$id_thn_akademik'"));
                 }
                 ?>
                 <?= $thn_akademik['thn_akademik']; ?> - Semester <?= $thn_akademik['ket']; ?>
-              </td>
-            </tr>
-          </thead>
-        </table>
-
-
-        <br>
-
-
-        <table
-        class="table table-vcenter card-table">
-        <thead>
-          <tr>
-            <th>No</th>
-            <th>Kode Mtk</th>
-            <th>Nama Mata Kuliah</th>
-            <th>sks</th>
-            <th>Ruang</th>
-            <th>Semester</th>
-            <th>Jam Kuliah</th>
-            <th>Dosen</th>
+              </strong>
+            </td>
           </tr>
-        </thead>
-        <tbody>
-          <?php
-          if (isset($_POST['filter'])) {
-            $no=1;
-            $id_thn_akademik=$_POST['id_thn_akademik'];
-            $krs=mysqli_query($koneksi,"SELECT * FROM krs_mhs
-              INNER JOIN jadwal_mengajar ON krs_mhs.id_jadwal=jadwal_mengajar.id_jadwal
-              LEFT JOIN  mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
-              LEFT JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
-              LEFT JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
-              LEFT JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE krs_mhs.nim_npm='$username' AND krs_mhs.id_thn_akademik='$id_thn_akademik' AND krs_mhs.kode_prodi='$kode_prodi' ORDER BY jadwal_mengajar.id_hari ASC");
-            while ($t_krs=mysqli_fetch_array($krs)) { 
-              $id_krs=$t_krs['id_krs'];
-              ?>
-              <tr>
+        </table>
+        <table class="table_2">
+          <tr>
+           <th>No</th>
+           <th>Kode Mtk</th>
+           <th>Nama Mata Kuliah</th>
+           <th>sks</th>
+           <th>Ruang</th>
+           <th align="center">Semester</th>
+           <th>Jam Kuliah</th>
+           <th>Dosen</th>
+         </tr>
 
-                <td><?= $no++; ?>.</td>
-                <td><?= $t_krs['kode_mk']; ?></td>
-                <td><?= $t_krs['nama_matkul']; ?></td>
-                <td><?= $t_krs['sks']; ?></td>
-                <td><?= $t_krs['nama_ruangan']; ?> - Lantai <?= $t_krs['lantai']; ?></td>
-                <td><?= $t_krs['semester']; ?></td>
-                <td><?= $t_krs['nama_hari']; ?> - <?= $t_krs['mulai_jam']; ?> - <?= $t_krs['sampai_jam']; ?></td>
-                <td><?= $t_krs['nama_dosen']; ?></td>
-              </tr> 
-            <?php }}elseif (isset($_GET['qwe'])) {
-              $no=1;
-              $id_thn_akademik=$_GET['qwe'];
-              $krs=mysqli_query($koneksi,"SELECT * FROM krs_mhs
-                INNER JOIN jadwal_mengajar ON krs_mhs.id_jadwal=jadwal_mengajar.id_jadwal
-                LEFT JOIN  mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
-                LEFT JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
-                LEFT JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
-                LEFT JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE krs_mhs.nim_npm='$username' AND krs_mhs.id_thn_akademik='$id_thn_akademik' AND krs_mhs.kode_prodi='$kode_prodi' ORDER BY jadwal_mengajar.id_hari ASC");
-              while ($t_krs=mysqli_fetch_array($krs)) { 
-                $id_krs=$t_krs['id_krs'];
-                ?>
-                <tr>
-
-                  <td><?= $no++; ?>.</td>
-                  <td><?= $t_krs['kode_mk']; ?></td>
-                  <td><?= $t_krs['nama_matkul']; ?></td>
-                  <td><?= $t_krs['sks']; ?></td>
-                  <td><?= $t_krs['nama_ruangan']; ?> - Lantai <?= $t_krs['lantai']; ?></td>
-                  <td><?= $t_krs['semester']; ?></td>
-                  <td><?= $t_krs['nama_hari']; ?> - <?= $t_krs['mulai_jam']; ?> - <?= $t_krs['sampai_jam']; ?></td>
-                  <td><?= $t_krs['nama_dosen']; ?></td>
-                </tr> 
-              <?php }} ?>
-            </tbody>
-          </table>
-
-
-
-          <div class="card-body">
-           <?php 
-           if (isset($_POST['filter']) OR (isset($_GET['qwe']))) {
+         <?php
+         if (isset($_GET['qwe'])) {
+          $no=1;
+          $id_thn_akademik=$_GET['qwe'];
+          $krs=mysqli_query($koneksi,"SELECT * FROM krs_mhs
+            INNER JOIN jadwal_mengajar ON krs_mhs.id_jadwal=jadwal_mengajar.id_jadwal
+            LEFT JOIN  mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul
+            LEFT JOIN tbl_ruangan ON jadwal_mengajar.kode_ruangan=tbl_ruangan.kode_ruangan
+            LEFT JOIN tbl_hari ON jadwal_mengajar.id_hari=tbl_hari.id_hari
+            LEFT JOIN dosen ON jadwal_mengajar.nip=dosen.nip WHERE krs_mhs.nim_npm='$username' AND krs_mhs.id_thn_akademik='$id_thn_akademik' AND krs_mhs.kode_prodi='$kode_prodi' ORDER BY jadwal_mengajar.id_hari ASC");
+          while ($t_krs=mysqli_fetch_array($krs)) { 
+            $id_krs=$t_krs['id_krs'];
             ?>
-            <table>
-              <tr>
-                <td>Total SKS yang diambil</td>
-                <th>: 
-                  <?php 
-                  $cek_data=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM krs_mhs WHERE nim_npm='$username' AND kode_prodi='$kode_prodi' AND id_thn_akademik='$id_thn_akademik'"));
-                  if ($cek_data > 0) {
-                   ?>
-                   <?php 
-                   $t_sks = mysqli_query($koneksi,"SELECT * FROM krs_mhs INNER JOIN 
-                    jadwal_mengajar ON krs_mhs.id_jadwal=jadwal_mengajar.id_jadwal
-                    LEFT JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul WHERE nim_npm='$username' AND krs_mhs.kode_prodi='$kode_prodi' AND krs_mhs.id_thn_akademik='$id_thn_akademik'");
-                   while ($pilihan=mysqli_fetch_array($t_sks)) {
-                    $jum_sks [] = $pilihan['sks'];
-                  }
-                  $hasil_sks = array_sum($jum_sks);
-                  echo $hasil_sks;
-                  ?>
-                <?php } ?>
-              </th>
-            </tr>
-          </table>
-        <?php } ?>
-
-        <br><br><br>
-        <table style="width: 100%;">
-          <tr>
-            <td style="text-align: center;">
-              <p>Menyetujui <br>
-                Penasehat Akademik <br><br><br><br>
-              (..................................................)</p>
-            </td>
-            <td></td>
-            <td style="text-align: center;">
-              <p>Mahasiswa Bersangkutan <br><br><br><br><br>
-
-              (..................................................)</p>
-            </td>
-          </tr>
+            <tr>
+              <td><?= $no++; ?>.</td>
+              <td><?= $t_krs['kode_mk']; ?></td>
+              <td><?= $t_krs['nama_matkul']; ?></td>
+              <td><?= $t_krs['sks']; ?></td>
+              <td><?= $t_krs['nama_ruangan']; ?> - Lantai <?= $t_krs['lantai']; ?></td>
+              <td align="center"><?= $t_krs['semester']; ?></td>
+              <td><?= $t_krs['nama_hari']; ?> - <?= $t_krs['mulai_jam']; ?> - <?= $t_krs['sampai_jam']; ?></td>
+              <td><?= $t_krs['nama_dosen']; ?></td>
+            </tr> 
+          <?php }} ?>
         </table>
+        <table class="table_1">
 
-      </div>
-<!--   <script type="text/javascript">
-    window.print();
-  </script> -->
-</body>
-</html>
+          <tr>
+            <td valign="top">Total SKS yang diambil</td>
+            <td valign="top">
+             <?php 
+             $cek_data=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM krs_mhs WHERE nim_npm='$username' AND kode_prodi='$kode_prodi' AND id_thn_akademik='$id_thn_akademik'"));
+             if ($cek_data > 0) {
+               ?>
+               <?php 
+               $t_sks = mysqli_query($koneksi,"SELECT * FROM krs_mhs INNER JOIN 
+                jadwal_mengajar ON krs_mhs.id_jadwal=jadwal_mengajar.id_jadwal
+                LEFT JOIN mata_kuliah ON jadwal_mengajar.kode_mk=mata_kuliah.kode_matkul WHERE nim_npm='$username' AND krs_mhs.kode_prodi='$kode_prodi' AND krs_mhs.id_thn_akademik='$id_thn_akademik'");
+               while ($pilihan=mysqli_fetch_array($t_sks)) {
+                $jum_sks [] = $pilihan['sks'];
+              }
+              $hasil_sks = array_sum($jum_sks);
+              echo $hasil_sks;
+              ?>
+            <?php } ?>
+          </td>
+        </tr>
+      </tr>
+
+      <table class=hk>
+        <tr>
+          <td colspan="2"></td>
+          <td width="286"></td>
+        </tr>
+        <tr>
+          <td width="430" align="center">Menyetujui &amp; Mengetahui</td>
+          <td width="530"></td>
+          <td align="center">Oksibil, <?= date("d-M-Y"); ?></td>
+        </tr>
+        <tr>
+          <td width="530" align="center">Kebenarannya<br /><br /><br /><br /><br />
+            (  <?php 
+             $pa=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM mhs_has_pa INNER JOIN dosen ON mhs_has_pa.nip=dosen.nip WHERE nim_npm='$username'"));
+             ?>
+             <?= $pa['nama_dosen']; ?> )<br />
+             Penasehat Akademik<br /><br /></td>
+             <td>&nbsp;</td>
+             <td align="center" valign="top">Mahasiswa Bersangkutan<br /><br /><br /><br /><br>
+               ( <?= $tampil_mhs['nama_mhs']; ?> )</td>
+             </tr>
+             <tr>
+              <td colspan="2">&nbsp;</td>
+              <td>&nbsp;</td>
+            </tr>
+          </table> 
+          <dl><dd><div align="center"></div>
+          </dd>
+        </dl>
+      </form>
+    </body>
+    </html>

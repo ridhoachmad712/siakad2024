@@ -32,6 +32,7 @@ if (isset($_POST['tambah'])) {
   $jumlah_dipilih = count($nip);
   for($x=0;$x<$jumlah_dipilih;$x++){
     $ok=mysqli_query($koneksi,"INSERT INTO prodi_has_dosen VALUES(NULL,'$kode_prodi','$nip[$x]')");
+    $update=mysqli_query($koneksi,"UPDATE user SET kode_prodi='$kode_prodi' WHERE username='$nip[$x]'");
     echo "<script>window.alert('$jumlah_dipilih Data dosen yang dipilih berhasil di tambah')
     window.location='jurusan_has_dosen'</script>";
   }
