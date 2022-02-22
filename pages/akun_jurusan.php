@@ -195,21 +195,31 @@ if (isset($_GET['aksi'])=='hapus') {
           <?php 
           $data_prodi=mysqli_query($koneksi,"SELECT * FROM prodi");
           while ($t_prodi=mysqli_fetch_array($data_prodi)) {
-           ?>
-           <option value="<?= $t_prodi['kode_prodi']; ?>"><?= $t_prodi['nama_prodi']; ?></option>
-         <?php } ?>
-       </datalist>
-     </div>
-   </div>
-   <div class="mt-3">
-    <button class="btn" type="submit" name="tambah">
-      Simpan
-    </button>
-    <button class="btn" type="button" data-bs-dismiss="offcanvas">
-      Tutup
-    </button>
+            $kode_prodi=$t_prodi['kode_prodi'];
+            ?>
+            <?php 
+            $cek=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM user WHERE kode_prodi='$kode_prodi' AND level='Jurusan/Prodi'"));
+            if ($cek > 0) {
+              ?>
+
+            <?php }else{ ?>
+              <option value="<?= $t_prodi['kode_prodi']; ?>"><?= $t_prodi['nama_prodi']; ?></option>
+              <?php 
+            }
+          }
+          ?>
+        </datalist>
+      </div>
+    </div>
+    <div class="mt-3">
+      <button class="btn" type="submit" name="tambah">
+        Simpan
+      </button>
+      <button class="btn" type="button" data-bs-dismiss="offcanvas">
+        Tutup
+      </button>
+    </div>
   </div>
-</div>
 </form>
 </div>
 <!-- Libs JS -->

@@ -226,11 +226,11 @@ if (isset($_POST['import'])) {
         </div>
         <div class="offcanvas-body">
          <div>
-          <div class="form-group">
+          <div class="mb-3">
             <label>Kode Fakultas</label> 
             <input type="text" name="kode_fakultas" class="form-control" required="require">
           </div>
-          <div class="form-group">
+          <div class="mb-3">
             <label>Nama Fakultas</label> 
             <textarea class="form-control" name="nama_fakultas" required="required"></textarea>
           </div>

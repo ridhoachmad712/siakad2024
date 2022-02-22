@@ -176,126 +176,124 @@ function tgl_indo($tanggal){
                     <th>Jadwal Input Nilai Semester Mahasiswa</th>
                     <th>Opsi</th>
                   </thead>
-                  <tbody>
-                    <?php 
-                    $no=1;
-                    $thn_akademik=mysqli_query($koneksi,"SELECT * FROM thn_akademik ORDER BY thn_akademik DESC");
-                    while ($t_akademik=mysqli_fetch_array($thn_akademik)) {
-                      $id_thn_akademik=$t_akademik['id_thn_akademik'];
-                      ?>
-                      <tr>
-                        <td><?= $no++ ?>.</td>
-                        <td><?= $t_akademik['thn_akademik']; ?></td>
-                        <td><?= $t_akademik['ket']; ?></td>
-                        <td>
-                          <?php 
-                          $j=mysqli_query($koneksi,"SELECT * FROM jadwal_penawaran WHERE id_thn_akademik='$id_thn_akademik'");
-                          $row_j=mysqli_fetch_array($j);
-                          $dari_tgl=$row_j['dari_tgl'];
-                          ?>
-                          <?php 
-                          if ($dari_tgl=="0000-00-00") {
-                            echo "Jadwal Belum diatur";
-                          }else{
-                           ?>
-                           <?= tgl_indo($row_j['dari_tgl']); ?> Sampai <?= tgl_indo($row_j['sampai_tgl']); ?>
-                         <?php } ?>
-                         <a href="" data-bs-toggle="modal" data-bs-target="#modal-simple<?= $t_akademik['id_thn_akademik']; ?>">
-                          <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /><circle cx="12" cy="12" r="3" /></svg>
-                        </a>
+                  <?php 
+                  $no=1;
+                  $thn_akademik=mysqli_query($koneksi,"SELECT * FROM thn_akademik ORDER BY thn_akademik DESC");
+                  while ($t_akademik=mysqli_fetch_array($thn_akademik)) {
+                    $id_thn_akademik=$t_akademik['id_thn_akademik'];
+                    ?>
+                    <tr>
+                      <td><?= $no++ ?>.</td>
+                      <td><?= $t_akademik['thn_akademik']; ?></td>
+                      <td><?= $t_akademik['ket']; ?></td>
+                      <td>
+                        <?php 
+                        $j=mysqli_query($koneksi,"SELECT * FROM jadwal_penawaran WHERE id_thn_akademik='$id_thn_akademik'");
+                        $row_j=mysqli_fetch_array($j);
+                        $dari_tgl=$row_j['dari_tgl'];
+                        ?>
+                        <?php 
+                        if ($dari_tgl=="0000-00-00") {
+                          echo "Jadwal Belum diatur";
+                        }else{
+                         ?>
+                         <?= tgl_indo($row_j['dari_tgl']); ?> Sampai <?= tgl_indo($row_j['sampai_tgl']); ?>
+                       <?php } ?>
+                       <a href="" data-bs-toggle="modal" data-bs-target="#modal-simple<?= $t_akademik['id_thn_akademik']; ?>">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /><circle cx="12" cy="12" r="3" /></svg>
+                      </a>
 
-                        <div class="modal modal-blur fade" id="modal-simple<?= $t_akademik['id_thn_akademik']; ?>" tabindex="-1" role="dialog" aria-hidden="true">
-                          <div class="modal-dialog modal-dialog-centered" role="document">
-                            <div class="modal-content">
-                              <form action="" method="post">
-                                <div class="modal-header">
-                                  <h5 class="modal-title">Atur Jadwal Penawaran Tahun Akademik <?= $t_akademik['thn_akademik']; ?></h5>
-                                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                 <div class="form-group">
-                                  <label>Mulai Tanggal</label>
-                                  <input type="hidden" name="id_thn_akademik" value="<?= $id_thn_akademik; ?>">
-                                  <input type="date" name="dari_tgl" class="form-control" value="<?= $row_j['dari_tgl']; ?>" required="required">
-                                </div><br>
-                                <div class="form-group">
-                                  <label>Sampai Tanggal</label>
-                                  <input type="date" name="sampai_tgl" value="<?= $row_j['sampai_tgl']; ?>" class="form-control" required="required">
-                                </div>
+                      <div class="modal modal-blur fade" id="modal-simple<?= $t_akademik['id_thn_akademik']; ?>" tabindex="-1" role="dialog" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered" role="document">
+                          <div class="modal-content">
+                            <form action="" method="post">
+                              <div class="modal-header">
+                                <h5 class="modal-title">Atur Jadwal Penawaran Tahun Akademik <?= $t_akademik['thn_akademik']; ?></h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                               </div>
-                              <div class="modal-footer">
-                                <button type="button" class="btn me-auto" data-bs-dismiss="modal">Close</button>
-                                <button type="submit" name="set_jadwal" class="btn btn-info">
-                                  Simpan
-                                </button>
+                              <div class="modal-body">
+                               <div class="form-group">
+                                <label>Mulai Tanggal</label>
+                                <input type="hidden" name="id_thn_akademik" value="<?= $id_thn_akademik; ?>">
+                                <input type="date" name="dari_tgl" class="form-control" value="<?= $row_j['dari_tgl']; ?>" required="required">
+                              </div><br>
+                              <div class="form-group">
+                                <label>Sampai Tanggal</label>
+                                <input type="date" name="sampai_tgl" value="<?= $row_j['sampai_tgl']; ?>" class="form-control" required="required">
                               </div>
                             </div>
-                          </div>
-                        </form>
-                      </div>
-
-                    </td>
-                    <!-- input nilai -->
-
-                    <td>
-                      <?php 
-                      $i=mysqli_query($koneksi,"SELECT * FROM jadwal_input_nilai WHERE id_thn_akademik='$id_thn_akademik'");
-                      $row_i=mysqli_fetch_array($i);
-                      $mulai_tgl=$row_i['dari_tgl'];
-                      ?>
-                      <?php 
-                      if ($mulai_tgl=="0000-00-00") {
-                        echo "Jadwal Belum diatur";
-                      }else{
-                       ?>
-                       <?= tgl_indo($row_i['dari_tgl']); ?> Sampai <?= tgl_indo($row_i['sampai_tgl']); ?>
-                     <?php } ?>
-                     <a href="" data-bs-toggle="modal" data-bs-target="#modal-simple2<?= $t_akademik['id_thn_akademik']; ?>">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /><circle cx="12" cy="12" r="3" /></svg>
-                    </a>
-
-                    <div class="modal modal-blur fade" id="modal-simple2<?= $t_akademik['id_thn_akademik']; ?>" tabindex="-1" role="dialog" aria-hidden="true">
-                      <div class="modal-dialog modal-dialog-centered" role="document">
-                        <div class="modal-content">
-                          <form action="" method="post">
-                            <div class="modal-header">
-                              <h5 class="modal-title">Atur Jadwal Input Nilai Tahun Akademik <?= $t_akademik['thn_akademik']; ?></h5>
-                              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            <div class="modal-footer">
+                              <button type="button" class="btn me-auto" data-bs-dismiss="modal">Close</button>
+                              <button type="submit" name="set_jadwal" class="btn btn-info">
+                                Simpan
+                              </button>
                             </div>
-                            <div class="modal-body">
-                             <div class="form-group">
-                              <label>Mulai Tanggal</label>
-                              <input type="hidden" name="id_thn_akademik" value="<?= $id_thn_akademik; ?>">
-                              <input type="date" name="dari_tgl" class="form-control" value="<?= $row_i['dari_tgl']; ?>" required="required">
-                            </div><br>
-                            <div class="form-group">
-                              <label>Sampai Tanggal</label>
-                              <input type="date" name="sampai_tgl" value="<?= $row_i['sampai_tgl']; ?>" class="form-control" required="required">
-                            </div>
-                          </div>
-                          <div class="modal-footer">
-                            <button type="button" class="btn me-auto" data-bs-dismiss="modal">Close</button>
-                            <button type="submit" name="set_jadwal_nilai" class="btn btn-info">
-                              Simpan
-                            </button>
                           </div>
                         </div>
-                      </div>
-                    </form>
-                  </div>
+                      </form>
+                    </div>
 
-                </td>
+                  </td>
+                  <!-- input nilai -->
 
-                <!-- batas -->
-                <td>
-                  <a onclick="return confirm('Hapus data ini ?')" href="thn_akademik?aksi=hapus&id=<?= $t_akademik['id_thn_akademik']; ?>">
-                    <!-- Download SVG icon from http://tabler-icons.io/i/trash -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="4" y1="7" x2="20" y2="7" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
+                  <td>
+                    <?php 
+                    $i=mysqli_query($koneksi,"SELECT * FROM jadwal_input_nilai WHERE id_thn_akademik='$id_thn_akademik'");
+                    $row_i=mysqli_fetch_array($i);
+                    $mulai_tgl=$row_i['dari_tgl'];
+                    ?>
+                    <?php 
+                    if ($mulai_tgl=="0000-00-00") {
+                      echo "Jadwal Belum diatur";
+                    }else{
+                     ?>
+                     <?= tgl_indo($row_i['dari_tgl']); ?> Sampai <?= tgl_indo($row_i['sampai_tgl']); ?>
+                   <?php } ?>
+                   <a href="" data-bs-toggle="modal" data-bs-target="#modal-simple2<?= $t_akademik['id_thn_akademik']; ?>">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /><circle cx="12" cy="12" r="3" /></svg>
                   </a>
-                </td>
-              </tr>
-            <?php } ?>
-          </tbody>
+
+                  <div class="modal modal-blur fade" id="modal-simple2<?= $t_akademik['id_thn_akademik']; ?>" tabindex="-1" role="dialog" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered" role="document">
+                      <div class="modal-content">
+                        <form action="" method="post">
+                          <div class="modal-header">
+                            <h5 class="modal-title">Atur Jadwal Input Nilai Tahun Akademik <?= $t_akademik['thn_akademik']; ?></h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                          </div>
+                          <div class="modal-body">
+                           <div class="form-group">
+                            <label>Mulai Tanggal</label>
+                            <input type="hidden" name="id_thn_akademik" value="<?= $id_thn_akademik; ?>">
+                            <input type="date" name="dari_tgl" class="form-control" value="<?= $row_i['dari_tgl']; ?>" required="required">
+                          </div><br>
+                          <div class="form-group">
+                            <label>Sampai Tanggal</label>
+                            <input type="date" name="sampai_tgl" value="<?= $row_i['sampai_tgl']; ?>" class="form-control" required="required">
+                          </div>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn me-auto" data-bs-dismiss="modal">Close</button>
+                          <button type="submit" name="set_jadwal_nilai" class="btn btn-info">
+                            Simpan
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+              </td>
+
+              <!-- batas -->
+              <td>
+                <a onclick="return confirm('Hapus data ini ?')" href="thn_akademik?aksi=hapus&id=<?= $t_akademik['id_thn_akademik']; ?>">
+                  <!-- Download SVG icon from http://tabler-icons.io/i/trash -->
+                  <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="4" y1="7" x2="20" y2="7" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
+                </a>
+              </td>
+            </tr>
+          <?php } ?>
         </table>
         <!-- ------------ -->
       </div>

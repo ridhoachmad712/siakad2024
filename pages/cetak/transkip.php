@@ -6,25 +6,30 @@
   $level=$_SESSION['level'];
   $kode_prodi=$_SESSION['kode_prodi'];
   $prodi=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM prodi WHERE kode_prodi='$kode_prodi'"));
-  if (!isset($_SESSION["login"]) ) {
-    header("location: ../login");
-  }else{
-    $cek_user=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM user WHERE username='$username' AND password='$password' AND level='$level'"));
-    if ($cek_user !== 1) {
-      header("location: ../login");
-    }
+
+  if ($level=="Jurusan/Prodi") {
+    $username=$_GET['nim_npm'];
   }
+
+  // if (!isset($_SESSION["login"]) ) {
+  //   header("location: ../login");
+  // }else{
+  //   $cek_user=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM user WHERE username='$username' AND password='$password' AND level='$level'"));
+  //   if ($cek_user !== 1) {
+  //     header("location: ../login");
+  //   }
+  // }
 // --------------------------------------------------
 // pengaturan aplikasi 
   $pengaturan=mysqli_query($koneksi,"SELECT * FROM pengaturan WHERE id_pengaturan='1'");
   $r_pengaturan=mysqli_fetch_array($pengaturan);
 // MAHASISWA
-  if ($level=='mhs') {
-    $mhs=mysqli_query($koneksi,"SELECT * FROM mahasiswa
-      INNER JOIN tbl_jk ON mahasiswa.id_jk=tbl_jk.id_jk
-      INNER JOIN tbl_agama ON mahasiswa.id_agama=tbl_agama.id_agama WHERE nim_npm='$username'");
-    $tampil_mhs=mysqli_fetch_array($mhs);
-  }
+
+  $mhs=mysqli_query($koneksi,"SELECT * FROM mahasiswa
+    INNER JOIN tbl_jk ON mahasiswa.id_jk=tbl_jk.id_jk
+    INNER JOIN tbl_agama ON mahasiswa.id_agama=tbl_agama.id_agama WHERE nim_npm='$username'");
+  $tampil_mhs=mysqli_fetch_array($mhs);
+  
 
   ?>
   <?php 

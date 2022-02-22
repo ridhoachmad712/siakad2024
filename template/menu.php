@@ -216,16 +216,16 @@
     <a class="dropdown-item" href="sks_mhs" >
       Pengaturan SKS Mahasiswa
     </a>
-    <a class="dropdown-item" href="#" >
+    <a class="dropdown-item" href="krs_mhs" >
      Kartu Rencana Studi
    </a>
-   <a class="dropdown-item" href="#" >
+   <a class="dropdown-item" href="khs_mhs" >
     Kartu Hasil Studi
   </a>
   <a class="dropdown-item" href="input_nilai" >
     Input Nilai
   </a>
-  <a class="dropdown-item" href="#" >
+  <a class="dropdown-item" href="transkip_mhs" >
     Transkip Nilai
   </a>
 </div>

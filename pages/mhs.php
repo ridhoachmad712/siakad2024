@@ -69,6 +69,7 @@ if (isset($_POST['update'])) {
 if (isset($_GET['aksi'])=='hapus') {
   $nim_npm=mysqli_real_escape_string($koneksi, $_GET['nim_npm']);
   $hapus=mysqli_query($koneksi,"DELETE FROM mahasiswa WHERE nim_npm='$nim_npm'");
+  mysqli_query($koneksi,"DELETE FROM user WHERE username='$nim_npm'");
   if ($hapus==1) {
     echo "<script>window.alert('Berhasil dihapus !!!')
     window.location='mhs'</script>";
@@ -169,7 +170,7 @@ if (isset($_GET['aksi'])=='hapus') {
   <div class="page-body">
     <div class="container-xl">
 
-      
+
 
       <div style="overflow: auto;" class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasStart" aria-labelledby="offcanvasStartLabel">
         <form action="" method="post" enctype="multipart/form-data">

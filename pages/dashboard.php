@@ -104,7 +104,9 @@ if (isset($_POST['simpan_dosen'])) {
   $alamat=$_POST['alamat'];
   $tmp_lhr_dosen=$_POST['tmp_lhr_dosen'];
   $tgl_lhr_dosen=$_POST['tgl_lhr_dosen'];
-  $update=mysqli_query($koneksi,"UPDATE dosen SET nama_dosen='$nama_dosen', id_jk='$id_jk', id_agama='$id_agama', alamat='$alamat', tmp_lhr_dosen='$tmp_lhr_dosen', tgl_lhr_dosen='$tgl_lhr_dosen' WHERE nip='$username'");
+  $email=$_POST['email'];
+  $no_telp=$_POST['no_telp'];
+  $update=mysqli_query($koneksi,"UPDATE dosen SET nama_dosen='$nama_dosen', id_jk='$id_jk', id_agama='$id_agama', alamat='$alamat', tmp_lhr_dosen='$tmp_lhr_dosen', tgl_lhr_dosen='$tgl_lhr_dosen', email='$email', no_telp='$no_telp' WHERE nip='$username'");
   echo "<script>window.alert('Data anda berhasil di simpan')
   window.location='dashboard'</script>";
 }
@@ -946,6 +948,11 @@ if (isset($_POST['ubahpass'])) {
                           <input type="date" name="tgl_lhr_dosen" class="form-control" value="<?= $tampil_dosen['tgl_lhr_dosen']; ?>">
                         </div>
 
+                        <div class="mb-3">
+                          <label>Email</label>
+                          <input type="email" name="email" value="<?= $tampil_dosen['email']; ?>" class="form-control">
+                        </div>
+
                       </div>
 
                       <div class="col-lg-6">
@@ -993,6 +1000,11 @@ if (isset($_POST['ubahpass'])) {
                       <div class="mb-3">
                         <label>Alamat</label>
                         <textarea class="form-control" name="alamat"><?= $tampil_dosen['alamat']; ?></textarea>
+                      </div>
+
+                      <div class="mb-3">
+                        <label>No Telp</label>
+                        <input type="text" minlength="12" name="no_telp" class="form-control" value="<?= $tampil_dosen['no_telp']; ?>">
                       </div>
 
                     </div>

@@ -34,7 +34,9 @@ if (isset($_POST['tambah'])) {
   $alamat=mysqli_real_escape_string($koneksi, $_POST['alamat']);
   $tmp_lhr_dosen=mysqli_real_escape_string($koneksi, $_POST['tmp_lhr_dosen']);
   $tgl_lhr_dosen=mysqli_real_escape_string($koneksi, $_POST['tgl_lhr_dosen']);
-  $input=mysqli_query($koneksi,"INSERT INTO dosen VALUES('$nip','$nama_dosen','$id_jk','$id_agama','$alamat','','$tmp_lhr_dosen','$tgl_lhr_dosen')");
+  $email=mysqli_real_escape_string($koneksi, $_POST['email']);
+  $no_telp=mysqli_real_escape_string($koneksi, $_POST['no_telp']);
+  $input=mysqli_query($koneksi,"INSERT INTO dosen VALUES('$nip','$nama_dosen','$id_jk','$id_agama','$alamat','','$tmp_lhr_dosen','$tgl_lhr_dosen','$email','$no_telp')");
   if ($input==1) {
     echo "<script>window.alert('Dosen Berhasil ditambah !!!')
     window.location='dosen'</script>";
@@ -49,7 +51,9 @@ if (isset($_POST['update'])) {
   $alamat=mysqli_real_escape_string($koneksi, $_POST['alamat']);
   $tmp_lhr_dosen=mysqli_real_escape_string($koneksi, $_POST['tmp_lhr_dosen']);
   $tgl_lhr_dosen=mysqli_real_escape_string($koneksi, $_POST['tgl_lhr_dosen']);
-  $update=mysqli_query($koneksi,"UPDATE dosen SET nama_dosen='$nama_dosen', id_jk='$id_jk', id_agama='$id_agama', alamat='$alamat', tmp_lhr_dosen='$tmp_lhr_dosen', tgl_lhr_dosen='$tgl_lhr_dosen' WHERE nip='$nip'");
+  $email=mysqli_real_escape_string($koneksi, $_POST['email']);
+  $no_telp=mysqli_real_escape_string($koneksi, $_POST['no_telp']);
+  $update=mysqli_query($koneksi,"UPDATE dosen SET nama_dosen='$nama_dosen', id_jk='$id_jk', id_agama='$id_agama', alamat='$alamat', tmp_lhr_dosen='$tmp_lhr_dosen', tgl_lhr_dosen='$tgl_lhr_dosen', email='$email', no_telp='$no_telp' WHERE nip='$nip'");
   if ($update == 1) {
     echo "<script>window.alert('Data Berhasil diupdate !!!')
     window.location='dosen'</script>";
@@ -59,6 +63,7 @@ if (isset($_POST['update'])) {
 if (isset($_GET['aksi'])=='hapus') {
   $nip=mysqli_real_escape_string($koneksi, $_GET['nip']);
   $hapus=mysqli_query($koneksi,"DELETE FROM dosen WHERE nip='$nip'");
+  mysqli_query($koneksi,"DELETE FROM user WHERE username='$nip'");
   if ($hapus==1) {
     echo "<script>window.alert('Berhasil dihapus !!!')
     window.location='dosen'</script>";
@@ -160,8 +165,8 @@ if (isset($_GET['aksi'])=='hapus') {
 <div class="page-body">
   <div class="container-xl">
 
-   
-    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasStart" aria-labelledby="offcanvasStartLabel">
+
+    <div style="overflow: auto;" class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasStart" aria-labelledby="offcanvasStartLabel">
       <form action="" method="post" enctype="multipart/form-data">
         <div class="offcanvas-header">
           <h2 class="offcanvas-title" id="offcanvasStartLabel">Tambah data Dosen</h2>
@@ -169,15 +174,15 @@ if (isset($_GET['aksi'])=='hapus') {
         </div>
         <div class="offcanvas-body">
          <div>
-          <div class="form-group">
+          <div class="mb-3">
             <label>NIP</label> 
             <input type="text" name="nip" class="form-control" required="require">
           </div>
-          <div class="form-group">
+          <div class="mb-3">
             <label>Nama Dosen</label> 
             <input type="text" name="nama_dosen" class="form-control" required="required">
           </div>
-          <div class="form-group">
+          <div class="mb-3">
             <label>Jenis Kelamin</label> 
             <select class="form-control" name="id_jk" required="required">
               <option value="">--Pilih--</option>
@@ -185,7 +190,7 @@ if (isset($_GET['aksi'])=='hapus') {
               <option value="2">Perempuan</option>
             </select>
           </div>
-          <div class="form-group">
+          <div class="mb-3">
             <label>Agama</label> 
             <select class="form-control" name="id_agama" required="required">
               <option value="">--Pilih--</option>
@@ -197,17 +202,25 @@ if (isset($_GET['aksi'])=='hapus') {
               <option value="6">Konghucu</option>
             </select>
           </div>
-          <div class="form-group">
+          <div class="mb-3">
             <label>Alamat</label> 
             <textarea class="form-control" name="alamat"></textarea>
           </div>
-          <div class="form-group">
+          <div class="mb-3">
+            <label>Email</label> 
+            <input type="email" name="email" class="form-control">
+          </div>
+          <div class="mb-3">
             <label>Tempat Lahir</label> 
             <input type="text" name="tmp_lhr_dosen" class="form-control" required="required">
           </div>
-          <div class="form-group">
+          <div class="mb-3">
             <label>Tanggal Lahir</label> 
             <input type="date" name="tgl_lhr_dosen" class="form-control" required="required">
+          </div>
+          <div class="mb-3">
+            <label>No Telp</label> 
+            <input type="text" name="no_telp" class="form-control">
           </div>
         </div>
         <div class="mt-3">
