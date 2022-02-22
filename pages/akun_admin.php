@@ -29,7 +29,7 @@ $r_pengaturan=mysqli_fetch_array($pengaturan);
 if (isset($_POST['tambah'])) {
   $username=mysqli_real_escape_string($koneksi, $_POST['username']);
   $password=md5($_POST['password']);
-  $input=mysqli_query($koneksi,"INSERT INTO user VALUES(NULL,'$username','$password','','admin')");
+  $input=mysqli_query($koneksi,"INSERT INTO user VALUES(NULL,'$username','$password','','admin','','','','0000-00-00','')");
   echo "<script>window.alert('Tambah user Berhasil !!!')
   window.location='akun_admin'</script>";
 }

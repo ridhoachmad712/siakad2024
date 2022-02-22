@@ -35,7 +35,7 @@ if (isset($_POST['tambah'])) {
     echo "<script>window.alert('Maaf data user sudah ada !!!')
     window.location='akun_jurusan'</script>";
   }else{
-    $input=mysqli_query($koneksi,"INSERT INTO user VALUES(NULL,'$username','$password','$kode_prodi','Jurusan/Prodi')");
+    $input=mysqli_query($koneksi,"INSERT INTO user VALUES(NULL,'$username','$password','$kode_prodi','Jurusan/Prodi','','','','0000-00-00','')");
     if ($input == 1) {
       echo "<script>window.alert('User Berhasil di Tambah')
       window.location='akun_jurusan'</script>";

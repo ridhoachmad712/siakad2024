@@ -151,8 +151,6 @@ if (isset($_POST['import'])) {
       <div class="container-xl">
         <div class="row row-cards">
 
-
-
           <div class="col-12">
             <div class="card">
 

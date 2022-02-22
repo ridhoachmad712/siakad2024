@@ -214,7 +214,7 @@ if (isset($_POST['ubahpass'])) {
               ?>
 
               <div class="col-sm-6 col-lg-3">
-                <div class="card btn-outline-success">
+                <div class="card btn-success">
                   <div class="card-body">
                     <div class="d-flex align-items-center">
                       <div class="subheader">
@@ -242,7 +242,7 @@ if (isset($_POST['ubahpass'])) {
               </div>
               <!-- Prodi -->
               <div class="col-sm-6 col-lg-3">
-                <div class="card btn-outline-primary">
+                <div class="card btn-primary">
                   <div class="card-body">
                     <div class="d-flex align-items-center">
                       <div class="subheader">
@@ -269,7 +269,7 @@ if (isset($_POST['ubahpass'])) {
             </div>
             <!-- dosen -->
             <div class="col-sm-6 col-lg-3">
-              <div class="card btn-outline-warning">
+              <div class="card btn-warning">
                 <div class="card-body">
                   <div class="d-flex align-items-center">
                     <div class="subheader"></div>
@@ -293,7 +293,7 @@ if (isset($_POST['ubahpass'])) {
             </div>
           </div>
           <div class="col-sm-6 col-lg-3">
-            <div class="card btn-outline-info">
+            <div class="card btn-info">
               <div class="card-body">
                 <div class="d-flex align-items-center">
                   <div class="subheader"></div>
@@ -317,7 +317,7 @@ if (isset($_POST['ubahpass'])) {
           </div>
         </div>
         <div class="col-sm-6 col-lg-3">
-          <div class="card btn-outline-dark">
+          <div class="card btn-dark">
             <div class="card-body">
               <div class="d-flex align-items-center">
                 <div class="subheader"></div>
@@ -337,6 +337,50 @@ if (isset($_POST['ubahpass'])) {
                 MATA KULIAH
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-lg-12">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Aktivitas Users</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="table card-table table-vcenter" style="font-size: 10pt;">
+              <?php 
+              $user=mysqli_query($koneksi,"SELECT * FROM user WHERE browser!='' ORDER BY tgl, waktu DESC LIMIT 10");
+              while ($tampil=mysqli_fetch_array($user)) {
+                $tgl=$tampil['tgl'];
+                $waktu=$tampil['waktu'];
+                ?>
+                <tr>
+                  <td class="w-1 pe-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><line x1="6" y1="18" x2="6" y2="15" /><line x1="10" y1="18" x2="10" y2="12" /><line x1="14" y1="18" x2="14" y2="9" /><line x1="18" y1="18" x2="18" y2="6" /></svg>
+                  </td>
+                  <td >
+                    <?= $tampil['username']; ?>
+                  </td>
+                  <td>Akses : <?= $tampil['level']; ?></td>
+                  <td>
+                    IP : <?= $tampil['ip']; ?>
+                  </td>
+                  <td>
+                    OS : <?= $tampil['os']; ?>
+                  </td>
+                  <td>
+                    Browser : <?= $tampil['browser']; ?>
+                  </td>
+                  <td style="font-style: italic;">
+                    <!-- Download SVG icon from http://tabler-icons.io/i/clock -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15 15" /></svg> : <?php echo time_since(strtotime($tgl. $waktu)); ?>
+                  </td>
+                  <td>
+                    <span class="avatar avatar-sm" style="background-image: url(foto_mhs/avatar-blank.png)"></span>
+                  </td>
+                </tr>
+              <?php } ?>
+            </table>
           </div>
         </div>
       </div>
@@ -725,7 +769,7 @@ if (isset($_POST['ubahpass'])) {
 
 
   <div class="col-sm-6 col-lg-4">
-    <div class="card btn-outline-warning">
+    <div class="card btn-warning">
       <div class="card-body">
         <div class="d-flex align-items-center">
           <div class="subheader"></div>
@@ -749,7 +793,7 @@ if (isset($_POST['ubahpass'])) {
   </div>
 </div>
 <div class="col-sm-6 col-lg-4">
-  <div class="card btn-outline-info">
+  <div class="card btn-info">
     <div class="card-body">
       <div class="d-flex align-items-center">
         <div class="subheader"></div>
@@ -773,7 +817,7 @@ if (isset($_POST['ubahpass'])) {
 </div>
 </div>
 <div class="col-sm-6 col-lg-4">
-  <div class="card btn-outline-dark">
+  <div class="card btn-dark">
     <div class="card-body">
       <div class="d-flex align-items-center">
         <div class="subheader"></div>

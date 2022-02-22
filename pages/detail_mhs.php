@@ -18,6 +18,9 @@ $mhs=mysqli_query($koneksi,"SELECT * FROM mahasiswa
 $row_mhs=mysqli_fetch_array($mhs);
 $foto_mhs=$row_mhs['foto_mhs'];
 // 
+// data orgtua
+$orgtua=mysqli_fetch_array(mysqli_query($koneksi,"SELECT * FROM tbl_org_tua WHERE nim_npm='$nim_npm'"));
+// 
 $username=$_SESSION['username'];
 $password=$_SESSION['password'];
 $level=$_SESSION['level'];
@@ -34,27 +37,6 @@ if (!isset($_SESSION["login"]) ) {
 $pengaturan=mysqli_query($koneksi,"SELECT * FROM pengaturan WHERE id_pengaturan='1'");
 $r_pengaturan=mysqli_fetch_array($pengaturan);
 // tambah data fakultas
-if (isset($_POST['tambah'])) {
-  $thn_akademik=mysqli_real_escape_string($koneksi, $_POST['thn_akademik']);
-  $cekdata=mysqli_num_rows(mysqli_query($koneksi,"SELECT * FROM thn_akademik WHERE thn_akademik='$thn_akademik'"));
-  if ($cekdata==1) {
-    echo "<script>window.alert('Maaf Tahun Akademik sudah ada !!!')
-    window.location='thn_akademik'</script>";
-  }else{
-    $input=mysqli_query($koneksi,"INSERT INTO thn_akademik VALUES(NULL,'$thn_akademik')");
-    $data=mysqli_query($koneksi,"SELECT * FROM thn_akademik WHERE thn_akademik='$thn_akademik'");
-    $r_data=mysqli_fetch_array($data);
-    $id_thn_akademik=$r_data['id_thn_akademik'];
-    $input2=mysqli_query($koneksi,"INSERT INTO jadwal_penawaran VALUES(NULL,'$id_thn_akademik','0000-00-00','0000-00-00')");
-    if ($input == 1) {
-      echo "<script>window.alert('Tahun Akademik $thn_akademik Berhasil di tambahkan !!!')
-      window.location='thn_akademik'</script>";
-    }else{
-      echo "<script>window.alert('Tambah data gagal !!!')
-      window.location='thn_akademik'</script>";
-    }
-  }
-}
 // Edit data fakultas
 if (isset($_POST['update'])) {
   $kode_matkul=mysqli_real_escape_string($koneksi, $_POST['kode_matkul']);
@@ -145,7 +127,7 @@ function tgl_indo($tanggal){
           </div>
         </div>
       </div>
-            
+
 
       <div class="page-body">
         <div class="container-xl">
@@ -228,11 +210,61 @@ function tgl_indo($tanggal){
                       </div>
                     </div>
                     <div class="tab-pane" id="tabs-profile-7">
-                      <div>Fringilla egestas nunc quis tellus diam rhoncus ultricies tristique enim at diam, sem nunc amet, pellentesque id egestas velit sed</div>
+                      <div>
+                       <table class="table table-vcenter card-table">
+                        <tr>
+                          <td>No KK</td>
+                          <td>: <?= $orgtua['no_kk']; ?></td>
+                        </tr>
+                        <tr>
+                          <td>Nama Ayah </td>
+                          <td>: <?= $orgtua['nama_ayah']; ?></td>
+                        </tr>
+                        <tr>
+                          <td>Tempat Tanggal lahir ayah </td>
+                          <td>: <?= $orgtua['tmp_lhr_ayah']; ?>, <?= $orgtua['tgl_lhr_ayah']; ?></td>
+                        </tr>
+                        <tr>
+                          <td>Pekerjaan Ayah</td>
+                          <td>: <?= $orgtua['pekerjaan_ayah']; ?></td>
+                        </tr>
+                        <tr>
+                          <td>Penghasilan ayah</td>
+                          <td>: <?= $orgtua['penghasilan_ayah']; ?></td>
+                        </tr>
+                        <tr>
+                          <td>Pendidikan Ayah</td>
+                          <td>: <?= $orgtua['pend_ayah']; ?></td>
+                        </tr>
+                        <tr>
+                          <td>Nama Ibu</td>
+                          <td>: <?= $orgtua['nama_ibu']; ?></td>
+                        </tr>
+                        <tr>
+                          <td>Tenpat tanggal lahir ibu</td>
+                          <td>: <?= $orgtua['tmp_lhr_ibu']; ?>, <?= $orgtua['tgl_lhr_ibu']; ?></td>
+                        </tr>
+                        <tr>
+                          <td>Pekerjaan Ibu</td>
+                          <td>: <?= $orgtua['pekerjaan_ibu']; ?></td>
+                        </tr>
+                        <tr>
+                          <td>Pendidikan Ibu</td>
+                          <td>: <?= $orgtua['pend_ibu']; ?></td>
+                        </tr>
+                        <tr>
+                          <td>Alamat Org tua</td>
+                          <td>: <?= $orgtua['alamat_org_tua']; ?></td>
+                        </tr>
+                        <tr>
+                          <td>No Telp Orgtua</td>
+                          <td>: <?= $orgtua['no_telp_orgtua']; ?></td>
+                        </tr>
+                      </table>
                     </div>
-                    <div class="tab-pane" id="tabs-settings-7">
-                      <div>Donec ac vitae diam amet vel leo egestas consequat rhoncus in luctus amet, facilisi sit mauris accumsan nibh habitant senectus</div>
-                    </div>
+                  </div>
+                  <div class="tab-pane" id="tabs-settings-7">
+                    <div>Donec ac vitae diam amet vel leo egestas consequat rhoncus in luctus amet, facilisi sit mauris accumsan nibh habitant senectus</div>
                   </div>
                 </div>
               </div>
@@ -242,9 +274,10 @@ function tgl_indo($tanggal){
       </div>
     </div>
   </div>
-  <?php 
-  require_once"../template/footer.php";
-  ?>
+</div>
+<?php 
+require_once"../template/footer.php";
+?>
 </div>
 </div>
 <!-- Libs JS -->

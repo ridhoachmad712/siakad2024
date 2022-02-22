@@ -31,7 +31,7 @@ if (isset($_POST['simpan'])) {
   $jumlah_dipilih = count($username);
   for($x=0;$x<$jumlah_dipilih;$x++){
     $password=md5($username[$x]);
-    $input=mysqli_query($koneksi,"INSERT INTO user VALUES(NULL,'$username[$x]','$password','','dosen')");
+    $input=mysqli_query($koneksi,"INSERT INTO user VALUES(NULL,'$username[$x]','$password','','dosen','','','','0000-00-00','')");
   }
   echo "<script>window.alert('Akun Berhasil ditambah !!!')
   window.location='akun_dosen'</script>";
